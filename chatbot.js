@@ -445,7 +445,14 @@
 
   function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-  function scroll() { const m = msgs(); m.scrollTop = m.scrollHeight; }
+  function scroll(target) {
+    const m = msgs();
+    if (!target) {
+      m.scrollTop = m.scrollHeight;
+      return;
+    }
+    m.scrollTop = target.offsetTop - parseFloat(getComputedStyle(m).paddingTop);
+  }
 
   /* ── Historique persistant (localStorage) ─── */
   const HIST_KEY = 'akino_history';
@@ -476,14 +483,14 @@
     } catch(e) { return false; }
   }
 
-  function addMsg(html, role, noSave) {
+  function addMsg(html, role, noSave, alignStart = false) {
     const d = document.createElement('div');
     d.className = `cbm cb${role}`;
     d.innerHTML = role === 'b'
       ? `<img class="cbm-av" src="${AVATAR}" alt="Bot"><div class="cbm-b">${html}</div>`
       : `<div class="cbm-b">${html}</div>`;
     msgs().appendChild(d);
-    scroll();
+    if (alignStart) scroll(d); else scroll();
     if (!noSave) saveMsg(html, role);
   }
 
@@ -521,7 +528,7 @@
 
   function botReply(html) {
     showTyping();
-    setTimeout(() => { hideTyping(); addMsg(html, 'b'); }, 700 + Math.random() * 350);
+    setTimeout(() => { hideTyping(); addMsg(html, 'b', false, true); }, 700 + Math.random() * 350);
   }
 
   function send() {
