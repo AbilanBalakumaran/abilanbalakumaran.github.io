@@ -9,6 +9,9 @@
   function run() {
     const CV = window.ABILAN_CV;
     if (!CV) return;
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[char]);
 
     /* ── 1. HERO : Nom + Titre ─────────────────────── */
     const heroName = document.getElementById('hero-name-h1');
@@ -21,12 +24,12 @@
     const heroRole = document.querySelector('.hero-role');
     if (heroRole && CV.titre) heroRole.textContent = CV.titre;
 
-    /* ── 2. INTRO : Philosophie ────────────────────── */
-    const taglineSpan = document.querySelector('.intro-tagline span');
-    if (taglineSpan && CV.philosophie) {
-      // Extrait la partie après la virgule pour le span coloré
-      const parts = CV.philosophie.split(',');
-      if (parts.length > 1) taglineSpan.textContent = parts[1].trim().replace(/\.$/, '') + '.';
+    /* ── 2. INTRO ──────────────────────────────────── */
+    const tagline = document.querySelector('.intro-tagline');
+    if (tagline && CV.accroche) tagline.textContent = CV.accroche;
+    const presentation = document.querySelector('.intro-body');
+    if (presentation && CV.presentation) {
+      presentation.innerHTML = escapeHTML(CV.presentation).replace(/\n/g, '<br>');
     }
 
     /* ── 3. SERVICES : Génération complète ─────────── */
@@ -37,26 +40,24 @@
           <div class="bc-glow" aria-hidden="true"></div>
           <div class="bc-body svc-card">
             <div class="svc-icon-wrap" aria-hidden="true">
-              <i class="fa-solid ${s.icon || 'fa-star'}" style="color:var(--bs)"></i>
+              <i class="fa-solid ${escapeHTML(s.icon || 'fa-star')}" style="color:var(--bs)"></i>
             </div>
-            <h3 class="svc-name" itemprop="name">${s.nom}</h3>
-            <p class="svc-desc" itemprop="description">${s.desc}</p>
+            <h3 class="svc-name" itemprop="name">${escapeHTML(s.nom)}</h3>
+            <p class="svc-desc" itemprop="description">${escapeHTML(s.desc)}</p>
             ${s.chips && s.chips.length ? `
             <div class="svc-chips" aria-label="Outils & compétences">
-              ${s.chips.map(c => `<span class="svc-chip">${c}</span>`).join('')}
+              ${s.chips.map(c => `<span class="svc-chip">${escapeHTML(c)}</span>`).join('')}
             </div>` : ''}
           </div>
         </article>
       `).join('');
     }
 
-    /* ── 4. FOOTER : Email & Réseaux ──────────────── */
+    /* ── 4. FOOTER : Email & réseaux ──────────────── */
     // Email dans le footer (lien mailto)
     document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
       if (CV.email) {
         a.href = 'mailto:' + CV.email;
-        // Met à jour le texte visible si c'est une adresse
-        if (a.textContent.includes('@')) a.textContent = CV.email;
       }
     });
 
@@ -68,7 +69,7 @@
       'linkedin.com':  CV.linkedin,
       'linktr.ee':     CV.linktree,
     };
-    document.querySelectorAll('.tp-social-btn, a[href*="instagram"], a[href*="youtube.com/@"], a[href*="behance.net"], a[href*="linkedin.com/in"]').forEach(a => {
+    document.querySelectorAll('.tp-social-btn, a[href*="instagram"], a[href*="youtube.com/@"], a[href*="behance.net"], a[href*="linkedin.com/in"], a[href*="linktr.ee"]').forEach(a => {
       const href = a.getAttribute('href') || '';
       for (const [domain, newHref] of Object.entries(socialMap)) {
         if (href.includes(domain) && newHref) {
@@ -93,7 +94,9 @@
         if (d['@type'] === 'Person' && CV.nom) {
           d.name  = CV.nom;
           d.email = CV.email;
-          if (d.jobTitle) d.jobTitle = CV.titre;
+          d.telephone = CV.telephone;
+          d.jobTitle = CV.titre;
+          d.description = CV.presentation;
           s.textContent = JSON.stringify(d, null, 2);
         }
       } catch(e) {}

@@ -11,48 +11,70 @@
   const CV = (typeof window !== 'undefined' && window.ABILAN_CV) || {};
   const NOM    = CV.nom    || 'Abilan Balakumaran';
   const TITRE  = CV.titre  || 'Creative Technologist | IA & Automatisation';
-  const EMAIL  = CV.email  || 'Abilan.Balakumaran@gmail.com';
+  const EMAIL  = CV.email  || 'abilan.balakumaran@gmail.com';
+  const TELEPHONE = CV.telephone || '';
   const LINKTREE = CV.linktree || 'https://linktr.ee/abilan.motion';
   const LINKEDIN = CV.linkedin || 'https://www.linkedin.com/in/abilan-balakumaran/';
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+  const experienceDetails = () => (CV.experiences || []).map(experience => {
+    const details = [experience.type, experience.periode].filter(Boolean).map(escapeHTML).join(', ');
+    return `🏢 <strong>${escapeHTML(experience.poste)} — ${escapeHTML(experience.entreprise)}</strong>${details ? ` (${details})` : ''}<br>${(experience.missions || []).map(mission => `• ${escapeHTML(mission)}`).join('<br>')}`;
+  }
+  ).join('<br><br>');
+  const educationDetails = () => (CV.formations || []).map(formation =>
+    `🎓 <strong>${escapeHTML(formation.diplome)}</strong> — ${escapeHTML(formation.ecole)} (${escapeHTML(formation.periode)})`
+  ).join('<br><br>');
+  const skillDetails = () => {
+    const groups = [
+      ['Web & Développement', CV.competences?.web],
+      ['SEO & E-commerce', CV.competences?.marketing],
+      ['Design & Vidéo', CV.competences?.designVideo],
+    ].filter(([, items]) => Array.isArray(items) && items.length);
+    return groups.map(([label, items]) =>
+      `<strong>${escapeHTML(label)}</strong> : ${items.map(escapeHTML).join(', ')}`
+    ).join('<br><br>');
+  };
 
   /* ── Base de connaissances ─────────────────────── */
   const KB = [
     {
       keys: ['bonjour','salut','hello','coucou','bonsoir','hey','hi'],
-      answer: () => `Bonjour ! 👋 Bienvenue !<br><br>Je suis <strong>Akino</strong>, l'assistant d'<strong>${NOM}</strong> — <strong>${TITRE}</strong>.<br><br>Que vous cherchiez à booster votre image de marque, créer des vidéos percutantes ou développer votre présence en ligne, vous êtes au bon endroit 🎯<br><br>Comment puis-je vous aider ?`
+      answer: () => `Bonjour ! 👋 Je suis <strong>Akino</strong>, l'assistant d'<strong>${NOM}</strong> — <strong>${TITRE}</strong>.<br><br>Je peux vous présenter son approche produit, ses projets web et IA, son expérience e-commerce ou ses compétences. Comment puis-je vous aider ?`
     },
     {
       keys: ['qui est','c\'est qui','parle moi','tell me','about','profil','présentation','présente'],
-      answer: () => `<strong>${NOM}</strong> est <strong>${TITRE}</strong> 🚀<br><br>${CV.accroche ? CV.accroche.replace(/\n/g,'<br>') + '<br><br>' : ''}✅ <strong>En poste</strong> : Chef de projet digital — Cabinet d'Étude pour la Rénovation<br>✅ <strong>2 ans chez WAAT</strong> : motion design, DA, sound design, IA<br>✅ <strong>Stage Clutch Rayn Production</strong> : motion design, montage, esport<br>✅ <strong>Mastère Motion Design</strong> — Félicitations du jury · <strong>MBA Digital Marketing</strong> en cours<br>✅ <strong>Certifié Google Analytics, Google Ads & Prestashop</strong><br>✅ <strong>Mobile en Île-de-France</strong> — freelance & alternance<br><br><em>"${CV.philosophie || 'Votre visibilité en ligne est votre meilleur commercial.'}"</em> 💡` + skillVidHtml()
+      answer: () => `<strong>${NOM}</strong> est <strong>${TITRE}</strong> 🚀<br><br>${escapeHTML(CV.presentation || CV.accroche || '')}<br><br>${experienceDetails()}<br><br><strong>Formations</strong><br>${educationDetails()}<br><br><strong>Certifications :</strong> ${(CV.certifications || []).map(escapeHTML).join(', ')}<br><strong>Localisation :</strong> ${escapeHTML(CV.localisation || '')} · ${escapeHTML(CV.langue || '')}<br><br><em>${escapeHTML(CV.accroche || '')}</em>` + skillVidHtml()
     },
     {
-      keys: ['expérience','poste','entreprise','emploi','waat','alternance','travaillé','travaille','carrière','cabinet','rénovation'],
-      answer: () => `Abilan a un vrai parcours terrain, pas que de la théorie 💪<br><br>🏢 <strong>Chef de projet digital — Cabinet d'Étude pour la Rénovation</strong> (alternance, depuis 2025)<br>• Pilotage de l'écosystème web : sites, landing pages, web apps, tunnels de vente<br>• Déploiement de l'identité de marque globale : DA, motion design, print, merchandising<br>• Lead de la stratégie notoriété, SEO local (Google Business Profile) et e-réputation<br><br>🏢 <strong>Graphiste / Motion Designer — WAAT</strong> (alternance 2 ans, 2023–2025)<br>• Vidéos pédagogiques 2D/3D à fort impact : compréhension produit, formats promotionnels<br>• Vidéos d'onboarding et communication interne pour engager les équipes<br>• Animation de mascotte 2D/3D : rigging, modélisation, lip-syncing, incrustation vidéo<br>• Direction artistique globale + intégration outils IA + sound design<br>• Charte graphique pour l'association AFOR<br>• Contenus multi-réseaux : LinkedIn, YouTube, Intranet, site internet<br><br>🎬 <strong>Monteur / Motion Designer — Clutch Rayn Production</strong> (stage 8 semaines, 2022)<br>• Overlays, animations et transitions Twitch sur-mesure<br>• Montage vidéo long format : streaming, récapitulatifs, dérushage<br>• Affiches et illustrations événementielles<br><br>➕ <strong>Depuis 2016</strong> : YouTube @SukiAMV — stratégie de contenu, VFX, communauté<br>➕ <strong>Depuis 2019</strong> : Instagram @abilan_motion — dessin et animation<br>➕ <strong>2021</strong> : développement de son portfolio web sur-mesure`
+      keys: ['expérience','poste','entreprise','emploi','waat','alternance','travaillé','travaille','carrière','cabinet','rénovation','product builder'],
+      answer: () => `Voici le parcours professionnel d'Abilan :<br><br>${experienceDetails()}`
     },
     {
       keys: ['motion design','motion designer','animation','animé','clip','reel','davinci','premiere pro','after effect','2d','mascotte','vidéo animée','video animee'],
-      answer: (input) => `Abilan crée du <strong>Motion Design</strong> depuis 2016 🎬<br>Cliquez ▶ pour regarder directement :`
+      answer: (input) => `Le CV présente ses expériences en motion design chez <strong>WAAT</strong> et <strong>Clutch Rayn Production</strong>, ainsi que sa pratique des formats 2D/3D, vidéos pédagogiques et promotionnelles 🎬<br>Cliquez ▶ pour regarder :`
         + videoBlock(input)
         + `<br><small style="color:rgba(168,197,226,.4);font-size:10px">After Effects · Premiere Pro · Blender · DaVinci</small>`
         + chips([['🎬 Voir toutes les vidéos','/#section-videos'],['▶ Chaîne YouTube','https://www.youtube.com/@sukiamv'],['🎨 Behance','https://www.behance.net/AbilanBalakumaran']])
     },
     {
-      keys: ['youtube','yt','chaine','chaîne','suki','sukiamv','amv','tuto','tutoriel','abonné','abonne','vidéo youtube'],
-      answer: () => `Sur <a href="https://www.youtube.com/@sukiamv"><strong>YouTube @sukiamv</strong></a>, Abilan publie depuis <strong>2016</strong> 🎬<br><br>Deux types de contenu :<br>🎌 <strong>AMV (Anime Music Videos)</strong> : montages créatifs sur des musiques<br>🎓 <strong>Tutoriels After Effects</strong> :<br>&nbsp;&nbsp;• Smooth Zoom In & Out Tutorial<br>&nbsp;&nbsp;• Smooth 3D Camera Movements with 2D Text<br>&nbsp;&nbsp;• Hardcore Twitch Shake Tutorial (sans plugin !)<br><br>Il gère tout de A à Z : SEO YouTube, miniatures, sound design, montage avancé et effets visuels. Allez vous abonner ! ✨`
+      keys: ['youtube','yt','chaine','chaîne','suki','sukiamv','sukishop','e-commerce','écosystème','amv','tuto','tutoriel','vidéo youtube'],
+      answer: () => `Depuis <strong>2016</strong>, <a href="https://www.youtube.com/@sukiamv"><strong>SukiAMV</strong></a> s'inscrit dans un écosystème média et e-commerce développé avec SukiShop. L'expérience porte sur la structuration des contenus et des parcours, avec une logique SEO / GEO.<br><br>La chaîne réunit des AMV et des tutoriels After Effects. Elle témoigne aussi d'un travail de long terme sur la création et la distribution de contenus.`
     },
     {
-      keys: ['compétence','logiciel','skill','maîtrise','technologie','capable','stack','illustrator','photoshop','sait faire','blender','sound design','figma','canva','anglais','wordpress','html','css','javascript','connaissance'],
-      answer: () => `Ce qui rend Abilan rare, c'est qu'il maîtrise <strong>toute la chaîne créative et digitale</strong> en solo :<br><br>🎬 <strong>Motion & Vidéo</strong> : After Effects, Premiere Pro, DaVinci Resolve, Blender 3D, Adobe Audition<br>🎨 <strong>Design</strong> : Illustrator, Photoshop, InDesign, Figma, Canva<br>💻 <strong>Web & Dev</strong> : HTML, CSS, WordPress, Claude AI<br>📊 <strong>Marketing & Digital</strong> : Google Analytics ✅, Google Ads ✅, Prestashop ✅, SEO local, Google Business Profile<br>🤖 <strong>IA</strong> : génération de voix, extension d'images, automatisation créative<br>🌐 <strong>Langues</strong> : Français natif · Anglais B2<br><br>Du brief client jusqu'à la livraison : <strong>un seul interlocuteur, zéro dépendance externe</strong> 🎯` + skillVidHtml()
+      keys: ['compétence','logiciel','skill','maîtrise','technologie','capable','stack','illustrator','photoshop','sait faire','blender','sound design','figma','canva','anglais','wordpress','html','css','javascript','connaissance','cloudflare','github','api rest','seo / geo'],
+      answer: () => `${skillDetails()}<br><br><strong>Certifications :</strong> ${(CV.certifications || []).map(escapeHTML).join(', ')}<br><strong>Langue :</strong> ${escapeHTML(CV.langue || '')}` + skillVidHtml()
     },
     {
-      keys: ['service','propose','offre','prestation','mission','commande','tarif','prix','devis','aider','comment abilan','logo','site web','graphisme','identité visuelle','identite visuelle','design graphique','seo','référencement','referencement','pub','publicité','publicite','communication','marque','brand','freelance','creative technologist','intelligence artificielle','ia','automatisation','tunnel','landing','vidéo','video','stratégie','strategie','community'],
-      answer: () => `Abilan maîtrise <strong>tout le spectre du digital créatif</strong> pour faire grandir votre marque :<br><br>🎬 <strong>Motion Design & Vidéo animée</strong><br>Vidéos explicatives, publicités, tutos, intros, animations 2D/3D, sound design. Il gère tout : script, illustration, animation, voix IA, montage. Résultat : vos messages passent en quelques secondes là où du texte échoue.<br><br>🎨 <strong>Identité visuelle & Design graphique</strong><br>Logo, charte graphique, flyers, bannières, supports print et digitaux. Une image qui inspire confiance au premier regard et reste dans les mémoires.<br><br>📱 <strong>Stratégie digitale & Community Management</strong><br>Gestion des réseaux, création de contenu, SEO YouTube, Google Analytics & Ads (certifié). Il transforme votre visibilité en clients réels.<br><br>💻 <strong>Développement web & Applications mobiles</strong><br>Sites WordPress, apps mobiles sur mesure, UI/UX design. Ce portfolio que vous visitez ? Il l'a codé entièrement lui-même.<br><br>Expérimenté chez <strong>Cabinet d'Étude pour la Rénovation</strong>, <strong>WAAT</strong> et <strong>Clutch Rayn Production</strong> — du vrai terrain, de vrais livrables.<br>📩 Un projet ? Contactez-le, il répond vite ! 🚀`
-        + chips([['🛠️ Voir les services','/#section-services'],['🎬 Voir les vidéos','/#section-videos'],['🖼️ Voir la galerie','/#section-galerie']])
+      keys: ['service','propose','offre','prestation','mission','commande','tarif','prix','devis','aider','comment abilan','logo','site web','graphisme','identité visuelle','identite visuelle','design graphique','seo','référencement','referencement','pub','publicité','publicite','communication','marque','brand','freelance','creative technologist','intelligence artificielle','ia','agent ia','web app','webapp','automatisation','tunnel','landing','vidéo','video','stratégie','strategie','community'],
+      answer: () => `${(CV.services || []).map(service => `<strong>${escapeHTML(service.nom)}</strong><br>${escapeHTML(service.desc)}`).join('<br><br>')}<br><br>${escapeHTML(CV.objectif || '')}`
+        + chips([['Voir les projets web','/#section-projets'],['Découvrir SukiAMV','/#section-videos'],['Contacter Abilan',`mailto:${EMAIL}`]])
         + skillVidHtml()
     },
     {
-      keys: ['contact','email','mail','joindre','écrire','disponible','disponibilité','localisation','region','situe','île-de-france','linkedin','linktree'],
-      answer: () => `${NOM} répond vite et est à l'écoute de chaque projet 🤝<br><br>📧 <a href="mailto:${EMAIL}"><strong>${EMAIL}</strong></a><br>🔗 <a href="${LINKTREE}"><strong>${LINKTREE.replace('https://','')}</strong></a> — tous ses liens en un<br>💼 <a href="${LINKEDIN}"><strong>LinkedIn</strong></a> — 1 123 abonnés<br><br>Il est <strong>${CV.localisation || 'mobile en Île-de-France'}</strong>, disponible en ${CV.disponibilite || 'alternance & freelance'}.<br><br>💡 <em>Un projet créatif ou digital en tête ? Écrivez-lui, il sera ravi d'en discuter !</em>`
+      keys: ['contact','email','mail','téléphone','telephone','joindre','écrire','disponible','disponibilité','localisation','adresse','créteil','region','situe','île-de-france','linkedin','linktree'],
+      answer: () => `${NOM} est situé à <strong>${escapeHTML(CV.localisation || '')}</strong>. ${escapeHTML(CV.objectif || '')}<br><br>📞 <a href="tel:${TELEPHONE.replace(/[^\d+]/g, '')}"><strong>${escapeHTML(TELEPHONE)}</strong></a><br>📧 <a href="mailto:${EMAIL}"><strong>${EMAIL}</strong></a><br>🔗 <a href="${LINKTREE}"><strong>${LINKTREE.replace('https://','')}</strong></a> — ses liens et portfolio<br>💼 <a href="${LINKEDIN}"><strong>LinkedIn</strong></a><br><br>💡 <em>Pour un échange professionnel, contactez-le par e-mail.</em>`
     },
     {
       keys: ['réseau','instagram','behance','social','suivre','communauté','actif','créateur','publie','poste'],
@@ -70,13 +92,13 @@
         } else {
           html += `📸 <a href="https://www.instagram.com/abilan_motion/">Instagram @abilan_motion</a><br>🎬 <a href="https://www.youtube.com/@sukiamv">YouTube @sukiamv</a><br>🎨 <a href="https://www.behance.net/AbilanBalakumaran">Behance</a><br>`;
         }
-        html += '<br>Abonnez-vous pour suivre ses créations ! ✨';
+        html += '<br>Pour un échange professionnel, contactez Abilan par e-mail.';
         return html;
       }
     },
     {
       keys: ['certification','google','analytics','ads','certifié','prestashop'],
-      answer: () => `Abilan cumule les certifications qui prouvent son expertise 🏆<br><br>✅ <strong>Google Analytics</strong> (avr. 2026)<br>✅ <strong>Google Ads</strong> (avr. 2026)<br>✅ <strong>Prestashop</strong> — e-commerce<br><br>Pas juste un créatif : il comprend les chiffres, mesure les performances et ajuste la stratégie pour obtenir de vrais résultats business 📈`
+      answer: () => `Certifications indiquées sur le CV 🏆<br><br>${(CV.certifications || []).map(certification => `✅ <strong>${escapeHTML(certification)}</strong>`).join('<br>')}`
     },
     {
       keys: ['lab','outil','gratuit','fonctionnalité','feature'],
@@ -104,12 +126,12 @@
     },
     {
       keys: ['projet','réalisation','portfolio','travaux','exemple','dernier','récent','behance','warren','vélo','tx coin','voir','montre','affiche','création','galerie','réalise','cree','construit'],
-      answer: () => `Voici les projets d'Abilan :<br><br>📱 <strong>App Suivi de Chantier</strong> : dashboard mobile temps réel pour le BTP<br>🌐 <strong>etudereno.fr</strong> : site WordPress pour une entreprise de rénovation<br>🎬 <strong>Motion Design WAAT</strong> : vidéos pédagogiques à fort impact<br>🪙 <strong>Tx Coin</strong> : vidéo motion design sur Behance<br>🎨 <strong>+34 réalisations</strong> en motion, print et digital<br><br>Explorez directement :`
-        + chips([['📱 Projets web & app','/#section-projets'],['🎬 Vidéos motion','/#section-videos'],['🖼️ Galerie complète','/#section-galerie'],['Behance','https://www.behance.net/AbilanBalakumaran']])
+      answer: () => `Le portfolio présente le site WordPress du Cabinet d'Étude pour la Rénovation et un prototype d'interface de suivi de chantier. SukiAMV et SukiShop illustrent un écosystème média et e-commerce développé depuis 2016. Les maquettes sont présentées comme des prototypes, pas comme un SaaS commercialisé.<br><br>Explorez les exemples :`
+        + chips([['Projets web & produit','/#section-projets'],['Écosystème SukiAMV','/#section-videos'],['Behance','https://www.behance.net/AbilanBalakumaran']])
     },
     {
       keys: ['formation','étude','diplôme','école','fonderie','mastère','mba','upec','icademie','bachelor','dut','parcours','cursus','bac','efap'],
-      answer: () => `Le parcours académique d'Abilan 🎓<br><br>⭐ <strong>MBA Digital Marketing & Business</strong> — EFAP Paris (2025–2026)<br><em>Manager du marketing et de la transformation digitale</em><br><br>🎨 <strong>Mastère Directeur de Création — Motion Design</strong> — Fonderie de l'Image (2023–2025)<br>&nbsp;&nbsp;→ Mention <strong>Félicitations du jury</strong> 🏅<br>&nbsp;&nbsp;→ Projet de fin d'études : campagne pour <strong>L'Enfant Bleu</strong><br><br>🖥️ <strong>Bachelor Graphiste Motion Designer</strong> — Icademie (2022–2023)<br>🌐 <strong>DUT Métiers du Multimédia et de l'Internet</strong> — IUT Sénart Fontainebleau (2020–2022)<br><br>De la technique créative jusqu'au management marketing : il parle aussi bien à un DA qu'à un directeur commercial 💡`
+      answer: () => `Formations d'Abilan 🎓<br><br>${educationDetails()}`
     },
     {
       keys: ['merci','super','parfait','génial','cool','top','excellent','impeccable','nickel','bravo','sympa'],
@@ -120,12 +142,12 @@
   // Pool de suggestions — 4 affichées à la fois, rotatives via bouton 🔄
   const SUGG_POOL = [
     { label: '👤 Qui est Abilan ?',     trigger: 'qui est abilan' },
-    { label: '🛠️ Ses services',         trigger: 'service propose' },
+    { label: '⚙️ Son approche produit', trigger: 'service propose' },
     { label: '💼 Son expérience',       trigger: 'expérience waat' },
     { label: '🎓 Sa formation',         trigger: 'formation diplôme' },
     { label: '🔧 Ses compétences',      trigger: 'compétence logiciel' },
     { label: '📧 Le contacter',         trigger: 'contact email' },
-    { label: '⚙️ Les outils du Lab',    trigger: 'lab gratuit' },
+    { label: '🛍️ SukiAMV & SukiShop',  trigger: 'SukiAMV SukiShop e-commerce' },
     { label: '🌐 Ses réseaux',          trigger: 'réseau instagram' },
     { label: '📱 Installer l\'app',     trigger: 'installer pwa' },
   ];

@@ -6,15 +6,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<script>
+(() => {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const isReload = navigation?.type === 'reload';
+  if (navigation?.type === 'back_forward' || (location.hash && !isReload)) return;
+  history.scrollRestoration = 'manual';
+  if (isReload && location.hash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  window.addEventListener('pageshow', () => {
+    window.scrollTo(0, 0);
+  }, { once: true });
+  window.addEventListener('pagehide', () => {
+    history.scrollRestoration = 'auto';
+  }, { once: true });
+})();
+</script>
+
 <!-- ─── Canonical ─── -->
 
 <link rel="canonical" href="https://abilanbalakumaran.github.io/">
 
 <!-- ─── Title & Meta SEO ─── -->
 
-<title>Abilan Balakumaran — Creative Technologist | IA &amp; Automatisation | Portfolio</title>
-<meta name="description" content="Portfolio d'Abilan Balakumaran : Creative Technologist spécialisé en intelligence artificielle, automatisation, création numérique et développement web. Découvrez ses créations, outils IA et projets digitaux.">
-<meta name="keywords" content="Abilan Balakumaran, Creative Technologist, intelligence artificielle, IA, automatisation, motion design, création numérique, développement web, workflows IA, portfolio">
+<title>Creative Technologist | IA &amp; Automatisation | Abilan Balakumaran</title>
+<meta name="description" content="Creative Technologist, je transforme les tâches manuelles en web apps et agents IA opérationnels. Produit, workflows, SEO / GEO et e-commerce. En recherche de CDI.">
+<meta name="keywords" content="Abilan Balakumaran, Creative Technologist, IA, automatisation, workflows, web apps, agents IA, Produit, Ops, Growth, e-commerce, SukiAMV, SukiShop, SEO GEO">
 <meta name="author" content="Abilan Balakumaran">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#0f1823">
@@ -23,24 +41,24 @@
 
 <meta property="og:type"              content="website">
 <meta property="og:url"               content="https://abilanbalakumaran.github.io/">
-<meta property="og:title"             content="Abilan Balakumaran — Creative Technologist | IA &amp; Automatisation">
-<meta property="og:description"       content="Création vidéo, motion design, identité visuelle et stratégie digitale. Découvrez le portfolio complet d'Abilan Balakumaran.">
+<meta property="og:title"             content="Creative Technologist | IA &amp; Automatisation | Abilan Balakumaran">
+<meta property="og:description"       content="Je transforme les tâches manuelles en web apps et agents IA opérationnels. Produit, workflows, SEO / GEO et e-commerce. En recherche de CDI.">
 <meta property="og:image"             content="https://abilanbalakumaran.github.io/og-preview.png">
 <meta property="og:image:secure_url"  content="https://abilanbalakumaran.github.io/og-preview.png">
 <meta property="og:image:type"        content="image/png">
 <meta property="og:image:width"       content="1200">
 <meta property="og:image:height"      content="630">
-<meta property="og:image:alt"         content="Portfolio d'Abilan Balakumaran — Creative Technologist spécialisé en IA et automatisation">
+<meta property="og:image:alt"         content="Abilan Balakumaran, Creative Technologist. Web apps, workflows et agents IA au service des besoins métier.">
 <meta property="og:locale"            content="fr_FR">
-<meta property="og:site_name"         content="Portfolio Abilan Balakumaran">
+<meta property="og:site_name"         content="Abilan Balakumaran | Creative Technologist">
 
 <!-- ─── Twitter / X Card ─── -->
 
 <meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="Abilan Balakumaran — Creative Technologist | IA &amp; Automatisation">
-<meta name="twitter:description" content="Création vidéo, motion design, identité visuelle et stratégie digitale. Découvrez le portfolio complet d'Abilan Balakumaran.">
+<meta name="twitter:title"       content="Creative Technologist | IA &amp; Automatisation | Abilan Balakumaran">
+<meta name="twitter:description" content="Je transforme les tâches manuelles en web apps et agents IA opérationnels. Produit, workflows, SEO / GEO et e-commerce. En recherche de CDI.">
 <meta name="twitter:image"       content="https://abilanbalakumaran.github.io/og-preview.png">
-<meta name="twitter:image:alt"   content="Portfolio d'Abilan Balakumaran — Creative Technologist spécialisé en IA et automatisation">
+<meta name="twitter:image:alt"   content="Abilan Balakumaran, Creative Technologist. Web apps, workflows et agents IA au service des besoins métier.">
 
 <!-- ─── Favicon ─── -->
 
@@ -65,15 +83,24 @@
     "width": 400, "height": 400,
     "caption": "Logo et identité visuelle d'Abilan Balakumaran"
   },
-  "description": "Creative Technologist spécialisé en intelligence artificielle, automatisation et création numérique.",
+  "description": "Creative Technologist, je transforme les tâches manuelles en web apps et agents IA opérationnels. Culture produit, workflows, intégration web, SEO / GEO et e-commerce.",
   "jobTitle": "Creative Technologist | IA & Automatisation",
-  "knowsAbout": ["Motion Design","Animation Vidéo","After Effects","Premiere Pro","DaVinci Resolve","Identité Visuelle","Illustrator","InDesign","Community Management","Stratégie Digitale","Développement Web","WordPress"],
+  "knowsAbout": ["IA","Automatisation","Workflows","Web apps","Agents IA","Culture produit","Intégration web","API REST","E-commerce","SEO / GEO","SukiAMV","SukiShop","WordPress","Motion Design","Animation Vidéo","After Effects","Premiere Pro","DaVinci Resolve","Identité de marque","Illustrator","InDesign"],
   "sameAs": [
     "https://www.instagram.com/abilan_motion/",
     "https://www.youtube.com/@sukiamv",
-    "https://www.behance.net/AbilanBalakumaran"
+    "https://www.behance.net/AbilanBalakumaran",
+    "https://www.linkedin.com/in/abilan-balakumaran/",
+    "https://linktr.ee/abilan.motion"
   ],
-  "email": "Abilan.Balakumaran@gmail.com",
+  "email": "abilan.balakumaran@gmail.com",
+  "telephone": "+33 6 52 48 29 45",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Créteil",
+    "addressRegion": "Île-de-France",
+    "addressCountry": "FR"
+  },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abilanbalakumaran.github.io/" }
 }
 </script>
@@ -86,18 +113,18 @@
   "@type": "WebPage",
   "@id": "https://abilanbalakumaran.github.io/",
   "url": "https://abilanbalakumaran.github.io/",
-  "name": "Portfolio Abilan Balakumaran — Creative Technologist | IA & Automatisation",
-  "description": "Portfolio complet : motion design, animation vidéo, identité visuelle, projets BTP et galerie créative.",
+  "name": "Abilan Balakumaran | Creative Technologist, IA & Automatisation",
+  "description": "Portfolio d'Abilan Balakumaran : web apps, workflows et automatisation IA, avec une approche produit, SEO / GEO et e-commerce. En recherche d'un CDI en Produit, Ops, Growth ou IA.",
   "inLanguage": "fr-FR",
   "author": { "@id": "https://abilanbalakumaran.github.io/#abilan" },
   "datePublished": "2025-01-01",
-  "dateModified": "2026-04-10",
-  "image": "https://abilanbalakumaran.github.io/images/og-preview.png",
+  "dateModified": "2026-12-22",
+  "image": "https://abilanbalakumaran.github.io/og-preview.png",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://abilanbalakumaran.github.io/#website",
     "url": "https://abilanbalakumaran.github.io/",
-    "name": "Portfolio Abilan Balakumaran"
+    "name": "Abilan Balakumaran | Creative Technologist, IA & Automatisation"
   },
   "breadcrumb": {
     "@type": "BreadcrumbList",
@@ -112,13 +139,14 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Catalogue Vidéo Motion Design — Abilan Balakumaran",
+  "name": "Contenus vidéo de l’écosystème SukiAMV — Abilan Balakumaran",
+  "description": "Exemples de contenus produits et publiés dans le cadre de l’écosystème média SukiAMV, développé depuis 2016.",
   "author": { "@id": "https://abilanbalakumaran.github.io/#abilan" },
-  "numberOfItems": 25,
+  "numberOfItems": 28,
   "itemListElement": [
-    { "@type":"ListItem","position":1,"item":{ "@type":"VideoObject","name":"Motion Design Production 01 — Abilan Balakumaran","description":"Animation motion design réalisée par Abilan Balakumaran, Creative Technologist spécialisé en IA et automatisation.","thumbnailUrl":"https://i.ytimg.com/vi/-O1Cyivoj_Y/mqdefault.jpg","uploadDate":"2025-01-01","contentUrl":"https://www.youtube.com/watch?v=-O1Cyivoj_Y","embedUrl":"https://www.youtube.com/embed/-O1Cyivoj_Y","author":{"@id":"https://abilanbalakumaran.github.io/#abilan"} } },
-    { "@type":"ListItem","position":2,"item":{ "@type":"VideoObject","name":"Motion Design Production 02 — Abilan Balakumaran","description":"Animation motion design réalisée par Abilan Balakumaran, spécialiste After Effects et Premiere Pro.","thumbnailUrl":"https://i.ytimg.com/vi/SsdlF6K7aWY/mqdefault.jpg","uploadDate":"2025-01-01","contentUrl":"https://www.youtube.com/watch?v=SsdlF6K7aWY","embedUrl":"https://www.youtube.com/embed/SsdlF6K7aWY","author":{"@id":"https://abilanbalakumaran.github.io/#abilan"} } },
-    { "@type":"ListItem","position":3,"item":{ "@type":"VideoObject","name":"Motion Design Production 03 — Abilan Balakumaran","description":"Création vidéo animée par Abilan Balakumaran dans le cadre de son portfolio.","thumbnailUrl":"https://i.ytimg.com/vi/fqwBNsTpmFs/mqdefault.jpg","uploadDate":"2025-01-01","contentUrl":"https://www.youtube.com/watch?v=fqwBNsTpmFs","embedUrl":"https://www.youtube.com/embed/fqwBNsTpmFs","author":{"@id":"https://abilanbalakumaran.github.io/#abilan"} } }
+    { "@type":"ListItem","position":1,"item":{ "@type":"VideoObject","name":"Motion Design Production 01 — Abilan Balakumaran","description":"Exemple de contenu vidéo de l'écosystème média SukiAMV.","thumbnailUrl":"https://i.ytimg.com/vi/-O1Cyivoj_Y/mqdefault.jpg","uploadDate":"2025-01-01","contentUrl":"https://www.youtube.com/watch?v=-O1Cyivoj_Y","embedUrl":"https://www.youtube.com/embed/-O1Cyivoj_Y","author":{"@id":"https://abilanbalakumaran.github.io/#abilan"} } },
+    { "@type":"ListItem","position":2,"item":{ "@type":"VideoObject","name":"Motion Design Production 02 — Abilan Balakumaran","description":"Exemple de production en motion design par Abilan Balakumaran.","thumbnailUrl":"https://i.ytimg.com/vi/SsdlF6K7aWY/mqdefault.jpg","uploadDate":"2025-01-01","contentUrl":"https://www.youtube.com/watch?v=SsdlF6K7aWY","embedUrl":"https://www.youtube.com/embed/SsdlF6K7aWY","author":{"@id":"https://abilanbalakumaran.github.io/#abilan"} } },
+    { "@type":"ListItem","position":3,"item":{ "@type":"VideoObject","name":"Motion Design Production 03 — Abilan Balakumaran","description":"Exemple de contenu vidéo de l'écosystème média SukiAMV.","thumbnailUrl":"https://i.ytimg.com/vi/fqwBNsTpmFs/mqdefault.jpg","uploadDate":"2025-01-01","contentUrl":"https://www.youtube.com/watch?v=fqwBNsTpmFs","embedUrl":"https://www.youtube.com/embed/fqwBNsTpmFs","author":{"@id":"https://abilanbalakumaran.github.io/#abilan"} } }
   ]
 }
 </script>
@@ -144,24 +172,12 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Application Suivi de Chantier — Abilan Balakumaran",
-  "description": "Application mobile de suivi en temps réel de projets de construction. Gestion des tâches, reporting terrain et dashboard analytique. Conçue par Abilan Balakumaran.",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "iOS, Android, Web",
+  "@type": "CreativeWork",
+  "name": "Prototype d’interface de suivi de chantier — Abilan Balakumaran",
+  "description": "Prototype d’interface présentant des vues de suivi de projet et de tableau de bord pour organiser les tâches et le reporting terrain. Ce projet est présenté comme une maquette, pas comme un SaaS commercialisé.",
   "author": { "@id": "https://abilanbalakumaran.github.io/#abilan" },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "ratingCount": "1",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "EUR"
-  }
+  "genre": "Prototype d’interface produit",
+  "inLanguage": "fr-FR"
 }
 </script>
 
@@ -170,7 +186,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Abilan Lab">
+<meta name="apple-mobile-web-app-title" content="Abilan Portfolio">
 <link rel="apple-touch-icon" href="/images/fiole.png">
 
 <!-- ─── Preconnect / DNS-prefetch ─── -->
@@ -1054,11 +1070,11 @@
 <div class="sp-orb sp-orb-a"></div>
 <div class="sp-orb sp-orb-b"></div>
 <div class="sp-logo-wrap">
-  <img class="sp-logo-img" src="/images/fiole.png" alt="Abilan Lab">
+  <img class="sp-logo-img" src="/images/fiole.png" alt="Portfolio d'Abilan Balakumaran">
   <div class="sp-scan"></div>
 </div>
-<span class="sp-title">Abilan<br>Lab</span>
-<span class="sp-sub">Digital &amp; Motion</span>
+<span class="sp-title">Abilan<br>Portfolio</span>
+<span class="sp-sub">IA &amp; Automatisation</span>
 </div>
 <script>(function(){var s=document.getElementById('pwa-splash');if(!s)return;var isPWA=window.matchMedia('(display-mode:standalone)').matches||!!window.navigator.standalone;var first=!sessionStorage.getItem('sp');if(!isPWA||!first){s.remove();return;}sessionStorage.setItem('sp','1');document.body.classList.add('sp-loading');setTimeout(function(){s.style.opacity='0';s.style.pointerEvents='none';document.body.classList.remove('sp-loading');setTimeout(function(){s.remove();},650);},2400);})();</script>
 
@@ -1069,13 +1085,13 @@
 <header id="tp-nav-header" role="banner">
   <div class="tp-nav-topline" aria-hidden="true"></div>
   <div class="tp-nav-inner">
-    <a href="./" class="tp-nav-brand" aria-label="Accueil — Abilan Lab">
+    <a href="./" class="tp-nav-brand" aria-label="Accueil — Portfolio d'Abilan Balakumaran">
       <div class="tp-nav-logo-icon" aria-hidden="true">
         <img src="images/fiole.png" alt="Logo Abilan Balakumaran — Creative Technologist IA & Automatisation" width="36" height="36" style="object-fit:contain;">
       </div>
       <div class="tp-nav-brand-text">
-        <span class="tp-nav-brand-name">Abilan Lab</span>
-        <span class="tp-nav-brand-sub">Digital &amp; Motion</span>
+        <span class="tp-nav-brand-name">Abilan Portfolio</span>
+        <span class="tp-nav-brand-sub">IA &amp; Automatisation</span>
       </div>
     </a>
     <nav class="tp-nav-links" aria-label="Navigation principale">
@@ -1086,9 +1102,9 @@
         <span class="tp-nav-link-dot" aria-hidden="true"></span>Le Lab
       </a>
     </nav>
-    <div class="tp-nav-status" aria-label="Statut du service">
+    <div class="tp-nav-status" aria-label="Statut du site">
       <span class="tp-nav-status-dot" aria-hidden="true"></span>
-      <span class="tp-nav-status-label">Live</span>
+      <span class="tp-nav-status-label">Portfolio</span>
     </div>
     <label for="tp-nav-toggle" class="tp-nav-burger" aria-label="Ouvrir le menu de navigation">
       <span class="tp-burger-bar"></span>
@@ -1114,7 +1130,7 @@
   <div class="tp-mobile-footer">
     <span class="tp-mobile-footer-text">© 2026 Abilan BALAKUMARAN</span>
     <span class="tp-mobile-status-dot" aria-hidden="true"></span>
-    <span class="tp-mobile-footer-status">Service online</span>
+    <span class="tp-mobile-footer-status">Site en ligne</span>
   </div>
 </div>
 
@@ -1221,14 +1237,12 @@
   <div class="bc">
     <div class="bc-glow" aria-hidden="true"></div>
     <div class="bc-body" style="display:flex;flex-direction:column;justify-content:center;height:100%">
-      <p class="s-lbl">Présence digitale</p>
-      <h2 class="intro-tagline">
-        Votre visibilité en ligne,<br>c'est votre <span>meilleur commercial</span>.
-      </h2>
+      <p class="s-lbl">Produit • IA • Automatisation</p>
+      <h2 class="intro-tagline">Je transforme vos tâches manuelles en web apps &amp; agents IA opérationnels.</h2>
       <p class="intro-body" itemprop="description">
-        Dans un monde hyper-connecté, soigner sa présence digitale n'est plus une option, c'est une nécessité. Une identité visuelle forte, un contenu motion percutant et une stratégie digitale cohérente sont les moteurs d'une attractivité durable.
+        Creative Technologist, je transforme des tâches manuelles en web apps, workflows et agents IA adaptés aux besoins métier. Je recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.
         <br><br>
-        Chaque vue, chaque partage est une opportunité de transformer un inconnu en client. La <strong>visibilité génère de la confiance</strong>, et la confiance convertit.
+        Depuis 2016, avec SukiAMV et SukiShop, je développe un écosystème média et e-commerce avec une logique SEO / GEO. Mon parcours relie culture produit, intégration web et design, avec une expérience au Cabinet d'Étude pour la Rénovation et chez WAAT.
       </p>
     </div>
   </div>
@@ -1237,8 +1251,8 @@
     <div class="bc-body photo-body">
       <img
         src="images/fiole.png"
-        alt="Portrait d'Abilan Balakumaran, Creative Technologist spécialisé en IA et automatisation"
-        title="Abilan Balakumaran — Creative Technologist | IA &amp; Automatisation"
+        alt="Identité visuelle d'Abilan Balakumaran, Creative Technologist en IA et automatisation"
+        title="Creative Technologist | IA &amp; Automatisation"
         fetchpriority="high"
         decoding="sync"
         itemprop="image"
@@ -1249,22 +1263,38 @@
 
 <!-- ══ 3. MES SERVICES ══ -->
 <section id="section-services" class="ab-section ab-anim" aria-labelledby="services-title">
-  <p class="s-lbl">Ce que je propose</p>
-  <h2 class="s-ttl" id="services-title" style="margin-bottom:24px">Mes Services</h2>
+  <p class="s-lbl">Produit, automatisation et intégration</p>
+  <h2 class="s-ttl" id="services-title" style="margin-bottom:24px">Mes leviers d'action</h2>
   <div class="svc-grid">
 
     <article class="bc" itemscope itemtype="https://schema.org/Service">
       <div class="bc-glow" aria-hidden="true"></div>
       <div class="bc-body svc-card">
         <div class="svc-icon-wrap" aria-hidden="true">
-          <i class="fa-solid fa-film" style="color:var(--bs)"></i>
+          <i class="fa-solid fa-code" style="color:var(--bs)"></i>
         </div>
-        <h3 class="svc-name" itemprop="name">Motion Design &amp; Animation Vidéo</h3>
-        <p class="svc-desc" itemprop="description">Création de contenus vidéo animés percutants pour vos réseaux sociaux, publicités et présentations. Chaque frame est pensée pour capter l'attention et transmettre votre message avec impact.</p>
-        <div class="svc-chips" aria-label="Logiciels utilisés">
-          <span class="svc-chip">After Effects</span>
-          <span class="svc-chip">Premiere Pro</span>
-          <span class="svc-chip">DaVinci Resolve</span>
+        <h3 class="svc-name" itemprop="name">Web Apps, Workflows &amp; Automatisation IA</h3>
+        <p class="svc-desc" itemprop="description">Conception de web apps, prototypes et workflows IA à partir d'un besoin métier : clarification du processus, intégration d'API et connexion des outils utiles.</p>
+        <div class="svc-chips" aria-label="Technologies utilisées">
+          <span class="svc-chip">HTML / CSS / JavaScript</span>
+          <span class="svc-chip">API REST</span>
+          <span class="svc-chip">WordPress</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="bc" itemscope itemtype="https://schema.org/Service">
+      <div class="bc-glow" aria-hidden="true"></div>
+      <div class="bc-body svc-card">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <i class="fa-solid fa-chart-line" style="color:var(--bs)"></i>
+        </div>
+        <h3 class="svc-name" itemprop="name">SEO / GEO &amp; E-commerce</h3>
+        <p class="svc-desc" itemprop="description">Expérience de long terme sur un écosystème média et e-commerce : structuration des contenus et des parcours, SEO / GEO et référencement local.</p>
+        <div class="svc-chips" aria-label="Compétences de visibilité et e-commerce">
+          <span class="svc-chip">SEO / GEO</span>
+          <span class="svc-chip">SEO local</span>
+          <span class="svc-chip">Google Business Profile</span>
         </div>
       </div>
     </article>
@@ -1275,9 +1305,9 @@
         <div class="svc-icon-wrap" aria-hidden="true">
           <i class="fa-solid fa-pen-nib" style="color:var(--bs)"></i>
         </div>
-        <h3 class="svc-name" itemprop="name">Design Graphique &amp; Identité Visuelle</h3>
-        <p class="svc-desc" itemprop="description">Conception d'identités de marque cohérentes et mémorables : logos, charte graphique, supports print et digitaux. Du concept à la réalisation, un design qui vous ressemble.</p>
-        <div class="svc-chips" aria-label="Logiciels utilisés">
+        <h3 class="svc-name" itemprop="name">Design Graphique &amp; Identité de Marque</h3>
+        <p class="svc-desc" itemprop="description">Culture design au service de produits et de marques : direction artistique, identité visuelle, supports print et merchandising.</p>
+        <div class="svc-chips" aria-label="Outils de design">
           <span class="svc-chip">Illustrator</span>
           <span class="svc-chip">Photoshop</span>
           <span class="svc-chip">InDesign</span>
@@ -1289,30 +1319,14 @@
       <div class="bc-glow" aria-hidden="true"></div>
       <div class="bc-body svc-card">
         <div class="svc-icon-wrap" aria-hidden="true">
-          <i class="fa-solid fa-chart-line" style="color:var(--bs)"></i>
+          <i class="fa-solid fa-film" style="color:var(--bs)"></i>
         </div>
-        <h3 class="svc-name" itemprop="name">Stratégie Digitale &amp; Community Management</h3>
-        <p class="svc-desc" itemprop="description">Gestion de vos réseaux sociaux, création de contenus engageants et mise en place de stratégies digitales pour booster votre visibilité et développer votre communauté.</p>
-        <div class="svc-chips" aria-label="Compétences">
-          <span class="svc-chip">Social Media</span>
-          <span class="svc-chip">Content Strategy</span>
-          <span class="svc-chip">Analytics</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="bc" itemscope itemtype="https://schema.org/Service">
-      <div class="bc-glow" aria-hidden="true"></div>
-      <div class="bc-body svc-card">
-        <div class="svc-icon-wrap" aria-hidden="true">
-          <i class="fa-solid fa-code" style="color:var(--bs)"></i>
-        </div>
-        <h3 class="svc-name" itemprop="name">Développement Web &amp; Application</h3>
-        <p class="svc-desc" itemprop="description">Création de sites web et d'applications mobiles au design soigné et à l'expérience utilisateur optimisée. Des solutions digitales fonctionnelles et esthétiques adaptées à vos besoins.</p>
-        <div class="svc-chips" aria-label="Technologies">
-          <span class="svc-chip">HTML/CSS/JS</span>
-          <span class="svc-chip">UI/UX Design</span>
-          <span class="svc-chip">WordPress</span>
+        <h3 class="svc-name" itemprop="name">Contenus &amp; Motion Design</h3>
+        <p class="svc-desc" itemprop="description">Création de contenus 2D/3D pour expliquer un produit, accompagner un lancement ou soutenir la communication interne.</p>
+        <div class="svc-chips" aria-label="Logiciels de création vidéo">
+          <span class="svc-chip">After Effects</span>
+          <span class="svc-chip">Premiere Pro</span>
+          <span class="svc-chip">DaVinci Resolve</span>
         </div>
       </div>
     </article>
@@ -1320,24 +1334,24 @@
   </div>
 </section>
 
-<!-- ══ 4. CATALOGUE VIDÉO ══ -->
+<!-- ══ 5. CONTENUS SUKIAMV ══ -->
 <section id="section-videos" class="bc ab-section ab-anim" aria-labelledby="videos-title">
   <div class="bc-glow" aria-hidden="true"></div>
   <div class="bc-body">
     <div class="vid-header">
       <div>
-        <p class="s-lbl">Motion Design</p>
-        <h2 class="s-ttl" id="videos-title">Catalogue Vidéo</h2>
+        <p class="s-lbl">SukiAMV &amp; SukiShop, depuis 2016</p>
+        <h2 class="s-ttl" id="videos-title">Contenus &amp; distribution</h2>
       </div>
     </div>
-    <div class="swiper vid-swiper" id="abVidSwiper" role="region" aria-label="Catalogue vidéo motion design Abilan Balakumaran">
+    <div class="swiper vid-swiper" id="abVidSwiper" role="region" aria-label="Exemples de contenus vidéo de l'écosystème SukiAMV">
       <div class="swiper-wrapper" id="abVidTrack"></div>
     </div>
     <div class="vid-nav-ctrl" role="group" aria-label="Navigation du carrousel vidéo">
       <button class="vid-arr" id="vidPrev" aria-label="Vidéos précédentes">
         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
       </button>
-      <span class="vid-ctr" id="abVidCtr" aria-live="polite">1–3 / 25</span>
+      <span class="vid-ctr" id="abVidCtr" aria-live="polite">1–3 / 28</span>
       <button class="vid-arr" id="vidNext" aria-label="Vidéos suivantes">
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
       </button>
@@ -1345,7 +1359,7 @@
   </div>
 </section>
 
-<!-- ══ 5. PDF LIVRET ══ -->
+<!-- ══ 6. PDF LIVRET ══ -->
 <section id="section-livrets" class="bc ab-section ab-anim" aria-labelledby="livrets-title">
   <div class="bc-glow" aria-hidden="true"></div>
   <div class="bc-body">
@@ -1407,20 +1421,20 @@
   </div>
 </section>
 
-<!-- ══ 6. MES PROJETS ══ -->
+<!-- ══ 4. PROJETS WEB & PRODUIT ══ -->
 <section id="section-projets" class="ab-section ab-anim" aria-labelledby="projets-title">
-  <p class="s-lbl">Réalisations</p>
-  <h2 class="s-ttl" id="projets-title" style="margin-bottom:28px">Mes Projets</h2>
+  <p class="s-lbl">Interfaces et parcours métier</p>
+  <h2 class="s-ttl" id="projets-title" style="margin-bottom:28px">Projets web &amp; produit</h2>
   <div class="proj-grid">
 
-    <!-- Projet 1 — Application -->
-    <article class="bc" itemscope itemtype="https://schema.org/SoftwareApplication">
+    <!-- Prototype de suivi de chantier -->
+    <article class="bc" itemscope itemtype="https://schema.org/CreativeWork">
       <div class="bc-glow" aria-hidden="true"></div>
       <div class="bc-body">
-        <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bs);margin-bottom:6px">Application Mobile</p>
-        <h3 style="font-size:17px;font-weight:700;color:var(--wh);margin-bottom:16px" itemprop="name">Suivi de Chantier</h3>
+        <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bs);margin-bottom:6px">Prototype d'interface</p>
+        <h3 style="font-size:17px;font-weight:700;color:var(--wh);margin-bottom:16px" itemprop="name">Suivi de chantier</h3>
 
-        <div class="web-pg-btns" id="appViewTabs" style="margin-bottom:12px" role="group" aria-label="Vue de l'application">
+        <div class="web-pg-btns" id="appViewTabs" style="margin-bottom:12px" role="group" aria-label="Vues du prototype de suivi de chantier">
           <button class="web-pg-btn active" data-view="projet" aria-pressed="true">
             <i class="fa-solid fa-list-check" aria-hidden="true"></i> Projet
           </button>
@@ -1429,7 +1443,7 @@
           </button>
         </div>
 
-        <div class="dev-tabs" id="appDevTabs" role="group" aria-label="Sélection du device">
+        <div class="dev-tabs" id="appDevTabs" role="group" aria-label="Format d'affichage du prototype">
           <button class="dtab active" data-dev="ph" aria-pressed="true">
             <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Mobile
           </button>
@@ -1439,8 +1453,8 @@
         </div>
 
         <!-- Projet × Mobile -->
-        <div class="mk-view on" id="app-projet-ph" aria-label="Vue mobile — écran projet">
-          <div class="ph-shell" role="img" aria-label="Mockup téléphone — Application Suivi de Chantier par Abilan Balakumaran">
+        <div class="mk-view on" id="app-projet-ph" aria-label="Vue mobile du prototype">
+          <div class="ph-shell" role="img" aria-label="Maquette mobile du prototype de suivi de chantier par Abilan Balakumaran">
             <div class="ph-btn-l pb1" aria-hidden="true"></div>
             <div class="ph-btn-l pb2" aria-hidden="true"></div>
             <div class="ph-btn-l pb3" aria-hidden="true"></div>
@@ -1456,8 +1470,8 @@
         </div>
 
         <!-- Projet × Desktop -->
-        <div class="mk-view" id="app-projet-lp" aria-label="Vue desktop — écran projet">
-          <div class="lp-shell" role="img" aria-label="Mockup laptop — Application Suivi de Chantier desktop par Abilan Balakumaran">
+        <div class="mk-view" id="app-projet-lp" aria-label="Vue desktop du prototype">
+          <div class="lp-shell" role="img" aria-label="Maquette desktop du prototype de suivi de chantier par Abilan Balakumaran">
             <div class="lp-lid">
               <div class="lp-scr">
                 <div class="lp-browser">
@@ -1470,8 +1484,8 @@
         </div>
 
         <!-- Dashboard × Mobile -->
-        <div class="mk-view" id="app-dash-ph" aria-label="Vue mobile — écran dashboard">
-          <div class="ph-shell" role="img" aria-label="Mockup téléphone — Dashboard analytique Suivi de Chantier par Abilan Balakumaran">
+        <div class="mk-view" id="app-dash-ph" aria-label="Vue mobile du tableau de bord prototype">
+          <div class="ph-shell" role="img" aria-label="Maquette mobile du tableau de bord de suivi de chantier">
             <div class="ph-btn-l pb1" aria-hidden="true"></div>
             <div class="ph-btn-l pb2" aria-hidden="true"></div>
             <div class="ph-btn-l pb3" aria-hidden="true"></div>
@@ -1487,8 +1501,8 @@
         </div>
 
         <!-- Dashboard × Desktop -->
-        <div class="mk-view" id="app-dash-lp" aria-label="Vue desktop — écran dashboard">
-          <div class="lp-shell" role="img" aria-label="Mockup laptop — Dashboard analytique Suivi de Chantier desktop par Abilan Balakumaran">
+        <div class="mk-view" id="app-dash-lp" aria-label="Vue desktop du tableau de bord prototype">
+          <div class="lp-shell" role="img" aria-label="Maquette desktop du tableau de bord de suivi de chantier">
             <div class="lp-lid">
               <div class="lp-scr">
                 <div class="lp-browser">
@@ -1501,18 +1515,18 @@
         </div>
 
         <div class="proj-desc" itemprop="description">
-          <h4>Application Suivi de Chantier</h4>
-          <p>Application mobile de suivi en temps réel de projets de construction : gestion des tâches, reporting terrain et dashboard analytique.</p>
+          <h4>Prototype de suivi de chantier</h4>
+          <p>Maquette d'interface pour organiser les tâches, le reporting terrain et le suivi d'un projet. Présentée comme une exploration produit, pas comme un SaaS commercialisé.</p>
         </div>
       </div>
     </article>
 
-    <!-- Projet 2 — Site Web -->
+    <!-- Site du Cabinet d'Étude pour la Rénovation -->
     <article class="bc" itemscope itemtype="https://schema.org/WebSite">
       <div class="bc-glow" aria-hidden="true"></div>
       <div class="bc-body">
         <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bs);margin-bottom:6px">Site Web</p>
-        <h3 style="font-size:17px;font-weight:700;color:var(--wh);margin-bottom:16px" itemprop="name">Entreprise BTP</h3>
+        <h3 style="font-size:17px;font-weight:700;color:var(--wh);margin-bottom:16px" itemprop="name">Cabinet d'Étude pour la Rénovation</h3>
 
         <div class="web-pg-btns" id="webPgBtns" role="group" aria-label="Sélection de la page">
           <button class="web-pg-btn active" data-idx="0" aria-pressed="true">Accueil</button>
@@ -1531,7 +1545,7 @@
 
         <!-- Vue Mobile -->
         <div class="mk-view on" id="web-ph" aria-label="Vue mobile du site etudereno.fr">
-          <div class="ph-shell" role="img" aria-label="Mockup téléphone — Site BTP etudereno.fr développé par Abilan Balakumaran">
+          <div class="ph-shell" role="img" aria-label="Maquette mobile du site du Cabinet d'Étude pour la Rénovation">
             <div class="ph-btn-l pb1" aria-hidden="true"></div>
             <div class="ph-btn-l pb2" aria-hidden="true"></div>
             <div class="ph-btn-l pb3" aria-hidden="true"></div>
@@ -1561,7 +1575,7 @@
 
         <!-- Vue Desktop -->
         <div class="mk-view" id="web-lp" aria-label="Vue desktop du site etudereno.fr">
-          <div class="lp-shell" role="img" aria-label="Mockup laptop — Site BTP etudereno.fr développé sous WordPress par Abilan Balakumaran">
+          <div class="lp-shell" role="img" aria-label="Maquette desktop du site du Cabinet d'Étude pour la Rénovation, développé sous WordPress">
             <div class="lp-lid">
               <div class="lp-scr">
                 <div class="lp-browser">
@@ -1581,14 +1595,27 @@
         </div>
 
         <div class="proj-desc">
-          <h4 itemprop="name">Entreprise BTP</h4>
-          <p itemprop="description">Site web orienté acquisition et conversion de leads conçu pour une entreprise du bâtiment, valorisant l'offre de services, les réalisations et facilitant la prise de contact qualifiée. Développé sous WordPress pour une gestion de contenu autonome.</p>
+          <h4 itemprop="name">Site et parcours de rénovation</h4>
+          <p itemprop="description">Site WordPress etudereno.fr pour présenter les services, les réalisations et le parcours d'estimation du Cabinet d'Étude pour la Rénovation. Le projet articule pages web, parcours de conversion et référencement local, sans revendiquer de résultats chiffrés.</p>
         </div>
       </div>
     </article>
 
   </div>
 </section>
+
+<script>
+  // Keep product examples ahead of media work in visual and reading order.
+  const projectsSection = document.getElementById('section-projets');
+  const videosSection = document.getElementById('section-videos');
+  const projectsGrid = projectsSection?.querySelector('.proj-grid');
+  const prototypeProject = projectsGrid?.querySelector('article[itemtype="https://schema.org/CreativeWork"]');
+  const renovationProject = projectsGrid?.querySelector('article[itemtype="https://schema.org/WebSite"]');
+  if (projectsGrid && prototypeProject && renovationProject) {
+    projectsGrid.insertBefore(renovationProject, prototypeProject);
+  }
+  if (projectsSection && videosSection) videosSection.before(projectsSection);
+</script>
 
 <!-- ══ 7. GALERIE ══ -->
 <section id="section-galerie" class="bc ab-section ab-anim" aria-labelledby="galerie-title">
@@ -1650,28 +1677,28 @@
 <div id="tp-page-footer">
   <footer class="tp-footer" itemscope itemtype="https://schema.org/ContactPage">
     <div class="tp-footer-inner">
-      <p class="tp-footer-label">Me contacter</p>
+      <p class="tp-footer-label">Un poste Produit, Ops, Growth ou IA ? Échangeons.</p>
       <div class="tp-footer-socials" role="list" aria-label="Réseaux sociaux d'Abilan Balakumaran">
         <a href="https://www.instagram.com/abilan_motion/?hl=fr" target="_blank" rel="noopener"
            class="tp-social-btn" role="listitem"
            aria-label="Instagram Abilan Balakumaran @abilan_motion"
-           title="Instagram Abilan Balakumaran — Motion Design">
+           title="Instagram Abilan Balakumaran — contenus et création">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
           Instagram
         </a>
         <a href="https://www.youtube.com/@sukiamv" target="_blank" rel="noopener"
            class="tp-social-btn" role="listitem"
            aria-label="YouTube Abilan Balakumaran @sukiamv"
-           title="YouTube Abilan Balakumaran — Catalogue Motion Design">
+           title="YouTube SukiAMV — écosystème de contenus">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="5" stroke="currentColor" stroke-width="1.8"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor"/></svg>
           YouTube
         </a>
-        <a href="https://mail.google.com/mail/?view=cm&to=Abilan.Balakumaran@gmail.com" target="_blank" rel="noopener"
+        <a href="mailto:abilan.balakumaran@gmail.com"
            class="tp-social-btn" role="listitem"
            aria-label="Envoyer un email à Abilan Balakumaran"
            title="Contacter Abilan Balakumaran par email">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M2 7l10 7 10-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Gmail
+          Email
         </a>
         <a href="https://www.behance.net/AbilanBalakumaran" target="_blank" rel="noopener"
            class="tp-social-btn" role="listitem"
@@ -2135,7 +2162,7 @@ function setDeviceImg(containerId, src) {
   if(!el) return;
   el.scrollTop=0; el.innerHTML='';
   const img=document.createElement('img');
-  img.src=src;
+  img.loading='lazy'; img.decoding='async'; img.src=src;
   img.style.cssText='width:100%;height:auto;display:block;';
   el.appendChild(img);
 }
@@ -2143,17 +2170,17 @@ function setDeviceImg(containerId, src) {
 /* ══ SITE WEB — sélecteur de page ══ */
 (function(){
   const WEB_PAGES=[
-    { url:'etudereno.fr',                        lp:'images/website/etudereno-fr.png',                        ph:'images/website/telephone-etudereno-fr.png', lpAlt:'Page accueil site BTP etudereno.fr développé par Abilan Balakumaran', phAlt:'Version mobile page accueil etudereno.fr — Abilan Balakumaran' },
-    { url:'etudereno.fr/estimer-mes-travaux',    lp:'images/website/etudereno-fr-estimer-mes-travaux.png',    ph:'images/website/telephone-etudereno-fr-estimer-mes-travaux.png', lpAlt:'Page estimation travaux etudereno.fr — design web Abilan Balakumaran', phAlt:'Version mobile page estimation travaux etudereno.fr — Abilan Balakumaran' },
-    { url:'etudereno.fr/architect',              lp:'images/website/etudereno-fr-architecte.png',             ph:'images/website/telephone-etudereno-fr-architecte.png', lpAlt:'Page Architect etudereno.fr — développement WordPress Abilan Balakumaran', phAlt:'Version mobile page Architect etudereno.fr — Abilan Balakumaran' },
+    { url:'etudereno.fr',                        lp:'images/website/etudereno-fr.webp',                        ph:'images/website/telephone-etudereno-fr.webp', lpAlt:'Page accueil site BTP etudereno.fr développé par Abilan Balakumaran', phAlt:'Version mobile page accueil etudereno.fr — Abilan Balakumaran' },
+    { url:'etudereno.fr/estimer-mes-travaux',    lp:'images/website/etudereno-fr-estimer-mes-travaux.webp',    ph:'images/website/telephone-etudereno-fr-estimer-mes-travaux.webp', lpAlt:'Page estimation travaux etudereno.fr — design web Abilan Balakumaran', phAlt:'Version mobile page estimation travaux etudereno.fr — Abilan Balakumaran' },
+    { url:'etudereno.fr/architect',              lp:'images/website/etudereno-fr-architecte.webp',             ph:'images/website/telephone-etudereno-fr-architecte.webp', lpAlt:'Page Architect etudereno.fr — développement WordPress Abilan Balakumaran', phAlt:'Version mobile page Architect etudereno.fr — Abilan Balakumaran' },
   ];
 
   function injectWebImg(idx){
     const page=WEB_PAGES[idx];
     const phEl=document.getElementById('web-ph-img');
     const lpEl=document.getElementById('web-lp-img');
-    if(phEl){ phEl.scrollTop=0; phEl.innerHTML=''; const img=document.createElement('img'); img.src=page.ph; img.alt=page.phAlt; img.title=page.phAlt; img.style.cssText='width:100%;height:auto;display:block;'; phEl.appendChild(img); }
-    if(lpEl){ lpEl.scrollTop=0; lpEl.innerHTML=''; const img=document.createElement('img'); img.src=page.lp; img.alt=page.lpAlt; img.title=page.lpAlt; img.style.cssText='width:100%;height:auto;display:block;'; lpEl.appendChild(img); }
+    if(phEl){ phEl.scrollTop=0; phEl.innerHTML=''; const img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=page.ph; img.alt=page.phAlt; img.title=page.phAlt; img.style.cssText='width:100%;height:auto;display:block;'; phEl.appendChild(img); }
+    if(lpEl){ lpEl.scrollTop=0; lpEl.innerHTML=''; const img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=page.lp; img.alt=page.lpAlt; img.title=page.lpAlt; img.style.cssText='width:100%;height:auto;display:block;'; lpEl.appendChild(img); }
     const phUrl=document.getElementById('web-ph-url'); if(phUrl) phUrl.textContent=page.url;
     const lpUrl=document.getElementById('web-lp-url'); if(lpUrl) lpUrl.textContent=page.url;
   }
@@ -2174,8 +2201,8 @@ function setDeviceImg(containerId, src) {
 /* ══ APPLICATION — sélecteur vue × device ══ */
 (function(){
   const APP_DATA={
-    projet:{ ph:'images/website/app/application-suivi-de-chantier-projet_telephone.png', lp:'images/website/app/application-suivi-de-chantier-projet.png', phAlt:'Application suivi de chantier mobile vue projet — Abilan Balakumaran', lpAlt:'Application suivi de chantier desktop vue projet — Abilan Balakumaran' },
-    dash:  { ph:'images/website/app/application-suivi-de-chantier-projet-telephone.png',  lp:'images/website/app/application-suivi-de-chantier-dashboardtestnew.png', phAlt:'Dashboard analytique application chantier mobile — Abilan Balakumaran', lpAlt:'Dashboard analytique application chantier desktop — Abilan Balakumaran' }
+    projet:{ ph:'images/website/app/application-suivi-de-chantier-projet_telephone.webp', lp:'images/website/app/application-suivi-de-chantier-projet.webp', phAlt:'Prototype de suivi de chantier, vue projet sur mobile — Abilan Balakumaran', lpAlt:'Prototype de suivi de chantier, vue projet sur desktop — Abilan Balakumaran' },
+    dash:  { ph:'images/website/app/application-suivi-de-chantier-projet-telephone.webp',  lp:'images/website/app/application-suivi-de-chantier-dashboardtestnew.webp', phAlt:'Prototype de suivi de chantier, tableau de bord mobile — Abilan Balakumaran', lpAlt:'Prototype de suivi de chantier, tableau de bord desktop — Abilan Balakumaran' }
   };
 
   let curView='projet', curDev='ph';
@@ -2185,7 +2212,7 @@ function setDeviceImg(containerId, src) {
     const src=dev==='ph'?d.ph:d.lp;
     const alt=dev==='ph'?d.phAlt:d.lpAlt;
     const el=document.getElementById('app-'+view+'-'+dev+'-img');
-    if(el){ el.scrollTop=0; el.innerHTML=''; const img=document.createElement('img'); img.src=src; img.alt=alt; img.title=alt; img.style.cssText='width:100%;height:auto;display:block;'; el.appendChild(img); }
+    if(el){ el.scrollTop=0; el.innerHTML=''; const img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=src; img.alt=alt; img.title=alt; img.style.cssText='width:100%;height:auto;display:block;'; el.appendChild(img); }
   }
 
   function updateApp(){
@@ -2194,9 +2221,10 @@ function setDeviceImg(containerId, src) {
     });
     const target=document.getElementById('app-'+curView+'-'+curDev);
     if(target) target.classList.add('on');
+    injectAppImg(curView,curDev);
   }
 
-  Object.keys(APP_DATA).forEach(view=>{ ['ph','lp'].forEach(dev=>injectAppImg(view,dev)); });
+  injectAppImg(curView,curDev);
 
   const viewTabs=document.getElementById('appViewTabs');
   if(viewTabs){
@@ -2553,7 +2581,7 @@ document.querySelectorAll('#portfolio-abilan .ab-anim').forEach(el=>io.observe(e
         }
       });
     });
-    var sections=['section-services','section-videos','section-livrets','section-projets','section-galerie'];
+    var sections=['section-services','section-projets','section-videos','section-livrets','section-galerie'];
     function updateActive(){
       var scrollY=window.pageYOffset+100,current='';
       sections.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=scrollY)current=id;});

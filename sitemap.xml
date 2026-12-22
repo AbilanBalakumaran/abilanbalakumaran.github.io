@@ -6,20 +6,20 @@
   <!-- ══ Page principale ══ -->
   <url>
     <loc>https://abilanbalakumaran.github.io/</loc>
-    <lastmod>2026-04-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
 
     <!-- Images clés pour Google Images -->
     <image:image>
       <image:loc>https://abilanbalakumaran.github.io/images/fiole.png</image:loc>
-      <image:title>Logo Abilan Balakumaran — Creative Technologist IA &amp; Automatisation</image:title>
-      <image:caption>Identité visuelle d'Abilan Balakumaran, Creative Technologist spécialisé en IA</image:caption>
+      <image:title>Abilan Balakumaran — Creative Technologist IA &amp; Automatisation</image:title>
+      <image:caption>Creative Technologist en IA, automatisation, web apps et intégration de workflows.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://abilanbalakumaran.github.io/images/og-preview.png</image:loc>
-      <image:title>Portfolio Abilan Balakumaran — Creative Technologist IA &amp; Automatisation</image:title>
-      <image:caption>Portfolio complet : motion design, animation vidéo, identité visuelle, projets BTP</image:caption>
+      <image:loc>https://abilanbalakumaran.github.io/og-preview.png</image:loc>
+      <image:title>Abilan Balakumaran | Web apps, workflows et agents IA</image:title>
+      <image:caption>Creative Technologist : tâches manuelles transformées en web apps et agents IA opérationnels.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://abilanbalakumaran.github.io/images/Design_graphique/Calin_doux/page%20de%20couverture.jpg</image:loc>
@@ -31,18 +31,18 @@
     </image:image>
     <image:image>
       <image:loc>https://abilanbalakumaran.github.io/images/website/etudereno-fr.png</image:loc>
-      <image:title>Site etudereno.fr — développement web BTP par Abilan Balakumaran</image:title>
+      <image:title>Site du Cabinet d'Étude pour la Rénovation — WordPress</image:title>
     </image:image>
     <image:image>
       <image:loc>https://abilanbalakumaran.github.io/images/website/app/application-suivi-de-chantier-projet.png</image:loc>
-      <image:title>Application suivi de chantier — conçue par Abilan Balakumaran</image:title>
+      <image:title>Prototype d'interface de suivi de chantier — Abilan Balakumaran</image:title>
     </image:image>
 
     <!-- Vidéos MP4 hébergées sur GitHub -->
     <video:video>
       <video:thumbnail_loc>https://abilanbalakumaran.github.io/images/fiole.png</video:thumbnail_loc>
       <video:title>Animation Motion Design Basketball — Abilan Balakumaran</video:title>
-      <video:description>Animation motion design réalisée par Abilan Balakumaran, Creative Technologist spécialisé en IA et automatisation.</video:description>
+      <video:description>Exemple de contenu vidéo de l'écosystème média SukiAMV d'Abilan Balakumaran.</video:description>
       <video:content_loc>https://abilanbalakumaran.github.io/images/motion/basketball%20match.mp4</video:content_loc>
       <video:duration>30</video:duration>
       <video:publication_date>2025-01-01</video:publication_date>

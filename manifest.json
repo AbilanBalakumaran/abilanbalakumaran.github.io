@@ -1,7 +1,7 @@
 {
-  "name": "Abilan Lab — Portfolio",
-  "short_name": "Abilan Lab",
-  "description": "Portfolio de Abilan Balakumaran — Design, Motion, Outils digitaux.",
+  "name": "Abilan Balakumaran | Creative Technologist",
+  "short_name": "Abilan Portfolio",
+  "description": "Web apps, workflows et agents IA au service des besoins métier. Recherche un CDI en Produit, Ops, Growth ou Automatisation.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -29,7 +29,7 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Abilan Lab — Portfolio"
+      "label": "Abilan Balakumaran | Creative Technologist"
     }
   ],
   "categories": ["portfolio", "utilities", "productivity"],

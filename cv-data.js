@@ -1,138 +1,138 @@
 /* ═══════════════════════════════════════════════════
-   cv-data.js — Source unique de vérité pour Akino
-   Mettez à jour CE fichier pour mettre à jour le chatbot
+   cv-data.js — Source de vérité du site et du chatbot.
+   Les informations de profil sont alignées sur le CV.
 ═══════════════════════════════════════════════════ */
 window.ABILAN_CV = {
-
-  nom:   'Abilan Balakumaran',
+  nom: 'Abilan Balakumaran',
   titre: 'Creative Technologist | IA & Automatisation',
-  localisation: 'Mobile en Île-de-France',
-  disponibilite: 'Alternance & Freelance',
-  email: 'Abilan.Balakumaran@gmail.com',
+  accroche: 'Je transforme vos tâches manuelles en web apps & agents IA opérationnels.',
+  objectif: 'Recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.',
+  presentation: `Creative Technologist, je transforme des tâches manuelles en web apps, workflows et agents IA adaptés aux besoins métier. Je recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.
+Depuis 2016, avec SukiAMV et SukiShop, je développe un écosystème média et e-commerce avec une logique SEO / GEO. Mon parcours relie culture produit, intégration web et design, avec une expérience au Cabinet d'Étude pour la Rénovation et chez WAAT.`,
+  localisation: 'Créteil, Île-de-France',
+  telephone: '06 52 48 29 45',
+  email: 'abilan.balakumaran@gmail.com',
   linktree: 'https://linktr.ee/abilan.motion',
   linkedin: 'https://www.linkedin.com/in/abilan-balakumaran/',
   portfolio: 'https://abilanbalakumaran.github.io/',
   instagram: 'https://www.instagram.com/abilan_motion/',
   youtube: 'https://www.youtube.com/@sukiamv',
   behance: 'https://www.behance.net/AbilanBalakumaran',
-  langue: 'Français natif · Anglais B2',
-
-  accroche: `Allier créativité, technologie et intelligence artificielle pour imaginer des solutions utiles.
-En tant que Creative Technologist spécialisé en IA et automatisation, j'accompagne les entreprises
-dans la conception de workflows intelligents, l'intégration d'outils IA et la création de produits numériques sur mesure.`,
-
-  philosophie: 'Votre visibilité en ligne est votre meilleur commercial.',
+  langue: 'Anglais B2',
 
   competences: {
-    motionVideo:  ['After Effects', 'Premiere Pro', 'DaVinci Resolve', 'Blender (3D)', 'Adobe Audition'],
-    design:       ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva'],
-    web:          ['HTML', 'CSS', 'WordPress', 'Claude AI'],
-    digital:      ['Google Analytics ✅', 'Google Ads ✅', 'Prestashop ✅', 'SEO local', 'Google Business Profile', 'Community Management'],
-    ia:           ['Génération de voix IA', 'Extension d\'images IA', 'Automatisation créative'],
+    designVideo: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva', 'Blender', 'After Effects', 'Premiere Pro', 'DaVinci Resolve'],
+    web: ['HTML / CSS / JavaScript', 'GitHub', 'Cloudflare', 'API REST', 'Workflows IA', 'WordPress', 'Claude AI'],
+    marketing: ['E-commerce', 'SEO / GEO', 'SEO local', 'Google Business Profile'],
   },
 
-  certifications: [
-    { nom: 'Google Analytics',  date: 'Avril 2026' },
-    { nom: 'Google Ads',        date: 'Avril 2026' },
-    { nom: 'Prestashop',        date: 'E-commerce'  },
-  ],
+  certifications: ['PrestaShop', 'Google Ads', 'Google Analytics'],
 
   experiences: [
     {
-      poste:      'Chef de projet digital',
-      entreprise: 'Cabinet d\'Étude pour la Rénovation',
-      type:       'Alternance 1 an',
-      periode:    'Depuis 2025',
+      poste: 'Creative Technologist',
+      entreprise: 'Cabinet d’étude pour la rénovation',
+      type: 'Alternance de 1 an',
+      periode: '2025 – 2026',
       missions: [
-        'Pilotage de l\'écosystème web (sites, landing pages, web apps, tunnels de vente)',
-        'Déploiement de l\'identité de marque globale : DA, motion design, print, merchandising',
-        'Lead stratégie notoriété, SEO local (Google Business Profile), e-réputation',
-      ]
+        'Pilotage de l’écosystème web : sites, landing pages et web apps.',
+        'Création de tunnels de vente interactifs optimisés pour la conversion.',
+        'Déploiement de l’identité de marque, de la direction artistique au motion design, au print et au merchandising.',
+        'Stratégie de notoriété, SEO local avec Google Business Profile et e-réputation sur les réseaux sociaux.',
+      ],
     },
     {
-      poste:      'Graphiste / Motion Designer',
+      poste: 'Graphiste / Motion Designer',
       entreprise: 'WAAT',
-      type:       'Alternance 2 ans',
-      periode:    '2023 – 2025',
+      type: 'Alternance de 2 ans',
+      periode: '2023 – 2025',
       missions: [
-        'Production autonome vidéos pédagogiques 2D/3D à fort impact stratégique',
-        'Vidéos d\'onboarding et communication interne',
-        'Direction artistique globale + intégration outils IA + sound design',
-        'Création charte graphique association AFOR',
-        'Contenus multi-réseaux : LinkedIn, YouTube, Intranet',
-      ]
+        'Production autonome de contenus en motion design 2D/3D à fort impact stratégique.',
+        'Création de vidéos pédagogiques, de formats promotionnels et de vidéos d’onboarding.',
+        'Communication interne pour engager les équipes.',
+        'Direction de la conception graphique globale et intégration d’outils IA, de l’idéation au sound design.',
+      ],
     },
     {
-      poste:      'Monteur / Motion Designer',
+      poste: 'Monteur / Motion Designer',
       entreprise: 'Clutch Rayn Production',
-      type:       'Stage 8 semaines',
-      periode:    '2022',
+      type: 'Stage de 8 semaines',
+      periode: '2022',
       missions: [
-        'Overlays, animations et transitions Twitch sur-mesure',
-        'Montage vidéo long format (streaming, récapitulatifs)',
-        'Affiches et illustrations événementielles',
-      ]
+        'Conception d’overlays, animations et transitions sur mesure pour Twitch.',
+        'Montage de formats courts et longs : émissions de streaming, actualités et récapitulatifs, dérushage inclus.',
+        'Création d’affiches et d’illustrations graphiques.',
+      ],
     },
-  ],
-
-  experiencesPlus: [
-    { annee: '2016', desc: 'Chaîne YouTube @SukiAMV : VFX, stratégie de contenu, communauté' },
-    { annee: '2019', desc: 'Instagram @abilan_motion : dessin et animation' },
-    { annee: '2021', desc: 'Développement de son portfolio web sur-mesure' },
+    {
+      poste: 'Fondateur / Product Builder',
+      entreprise: 'SUKIAMV',
+      type: '',
+      periode: 'Depuis 2016',
+      missions: [
+        'Développement d’un écosystème média et e-commerce autour de SukiAMV et SukiShop.',
+        'Structuration des contenus et des parcours, avec une logique de visibilité SEO / GEO.',
+      ],
+    },
+    {
+      poste: 'Développement Front & IA',
+      entreprise: 'Portfolio',
+      type: '',
+      periode: 'Depuis 2021',
+      missions: [
+        'Développement web sur mesure en HTML, CSS et JavaScript.',
+        'Intégration interactive et automatisation IA.',
+      ],
+    },
   ],
 
   formations: [
-    // ⚠️ Le MBA doit toujours rester en première position
     {
-      diplome:  'MBA Digital Marketing & Business',
-      ecole:    'EFAP Paris',
-      periode:  '2025 – 2026',
-      soustitre: 'Manager du marketing et de la transformation digitale',
+      diplome: 'MBA Digital Marketing et Business',
+      ecole: 'EFAP Paris',
+      periode: '2025 – 2026',
     },
     {
-      diplome:  'Mastère Directeur de Création en Design Graphique — Motion Design',
-      ecole:    'Campus Fonderie de l\'Image',
-      periode:  '2023 – 2025',
-      mention:  'Félicitations du jury',
-      projet:   'Campagne de sensibilisation pour L\'Enfant Bleu (maltraitance des enfants)',
+      diplome: 'Mastère Directeur de Création en Design Graphique — Motion Design',
+      ecole: 'Campus Fonderie de l’Image',
+      periode: '2023 – 2025',
     },
     {
-      diplome:  'Bachelor Graphiste Motion Designer',
-      ecole:    'Icademie',
-      periode:  '2022 – 2023',
+      diplome: 'Bachelor Graphiste Motion Designer',
+      ecole: 'Icademie',
+      periode: '2022 – 2023',
     },
     {
-      diplome:  'DUT Métiers du Multimédia et de l\'Internet',
-      ecole:    'IUT Sénart Fontainebleau',
-      periode:  '2020 – 2022',
+      diplome: 'DUT Métiers du Multimédia et de l’Internet',
+      ecole: 'I.U.T. Sénart Fontainebleau',
+      periode: '2020 – 2022',
     },
   ],
 
   services: [
     {
-      nom:   'Motion Design & Animation Vidéo',
-      icon:  'fa-film',
-      desc:  'Création de contenus vidéo animés percutants pour vos réseaux sociaux, publicités et présentations. Du script à la livraison, chaque frame est pensée pour capter l'attention et transmettre votre message avec impact. Vidéos pédagogiques, onboarding, motion 2D/3D, sound design.',
-      chips: ['After Effects', 'Premiere Pro', 'DaVinci Resolve', 'Blender 3D', 'Adobe Audition'],
+      nom: 'Web Apps, Workflows & Automatisation IA',
+      icon: 'fa-code',
+      desc: 'Conception de web apps, prototypes et workflows IA à partir d’un besoin métier : clarification du processus, intégration d’API et connexion des outils utiles.',
+      chips: ['HTML / CSS / JavaScript', 'API REST', 'WordPress'],
     },
     {
-      nom:   'Design Graphique & Identité Visuelle',
-      icon:  'fa-pen-nib',
-      desc:  'Conception d\'identités de marque cohérentes et mémorables : logos, chartes graphiques, supports print et digitaux. Du concept à la réalisation, un design qui inspire confiance au premier regard et reste dans les mémoires.',
-      chips: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva'],
+      nom: 'SEO / GEO & E-commerce',
+      icon: 'fa-chart-line',
+      desc: 'Expérience de long terme sur un écosystème média et e-commerce : structuration des contenus et des parcours, SEO / GEO et référencement local.',
+      chips: ['SEO / GEO', 'SEO local', 'Google Business Profile'],
     },
     {
-      nom:   'Stratégie Digitale & Community Management',
-      icon:  'fa-chart-line',
-      desc:  'Gestion des réseaux sociaux, création de contenus engageants, SEO local (Google Business Profile) et stratégies digitales pour booster votre visibilité. Certifié Google Analytics, Google Ads et Prestashop.',
-      chips: ['Google Analytics ✅', 'Google Ads ✅', 'Prestashop ✅', 'SEO Local', 'Social Media'],
+      nom: 'Design Graphique & Identité de Marque',
+      icon: 'fa-pen-nib',
+      desc: 'Culture design au service de produits et de marques : direction artistique, identité visuelle, supports print et merchandising.',
+      chips: ['Illustrator', 'Photoshop', 'InDesign'],
     },
     {
-      nom:   'Développement Web & Application',
-      icon:  'fa-code',
-      desc:  'Création de sites web, landing pages, tunnels de vente interactifs et applications mobiles au design soigné. Pilotage complet de l\'écosystème web, de l\'identité visuelle au déploiement.',
-      chips: ['HTML / CSS / JS', 'WordPress', 'UI/UX Design', 'Claude AI', 'Tunnels de vente'],
+      nom: 'Contenus & Motion Design',
+      icon: 'fa-film',
+      desc: 'Création de contenus 2D/3D pour expliquer un produit, accompagner un lancement ou soutenir la communication interne.',
+      chips: ['After Effects', 'Premiere Pro', 'DaVinci Resolve'],
     },
   ],
-
 };
