@@ -13,12 +13,12 @@
     <!-- Images clés pour Google Images -->
     <image:image>
       <image:loc>https://abilanbalakumaran.github.io/images/fiole.png</image:loc>
-      <image:title>Logo Abilan Balakumaran — Digital Manager et Motion Designer</image:title>
-      <image:caption>Identité visuelle d'Abilan Balakumaran, Motion Designer freelance</image:caption>
+      <image:title>Logo Abilan Balakumaran — Creative Technologist IA &amp; Automatisation</image:title>
+      <image:caption>Identité visuelle d'Abilan Balakumaran, Creative Technologist spécialisé en IA</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://abilanbalakumaran.github.io/images/og-preview.png</image:loc>
-      <image:title>Portfolio Abilan Balakumaran — Digital Manager et Motion Designer</image:title>
+      <image:title>Portfolio Abilan Balakumaran — Creative Technologist IA &amp; Automatisation</image:title>
       <image:caption>Portfolio complet : motion design, animation vidéo, identité visuelle, projets BTP</image:caption>
     </image:image>
     <image:image>
@@ -42,7 +42,7 @@
     <video:video>
       <video:thumbnail_loc>https://abilanbalakumaran.github.io/images/fiole.png</video:thumbnail_loc>
       <video:title>Animation Motion Design Basketball — Abilan Balakumaran</video:title>
-      <video:description>Animation motion design réalisée par Abilan Balakumaran, Digital Manager et Motion Designer.</video:description>
+      <video:description>Animation motion design réalisée par Abilan Balakumaran, Creative Technologist spécialisé en IA et automatisation.</video:description>
       <video:content_loc>https://abilanbalakumaran.github.io/images/motion/basketball%20match.mp4</video:content_loc>
       <video:duration>30</video:duration>
       <video:publication_date>2025-01-01</video:publication_date>
