@@ -5,7 +5,7 @@
 window.ABILAN_CV = {
 
   nom:   'Abilan Balakumaran',
-  titre: 'Digital Manager & Motion Designer',
+  titre: 'Creative Technologist | IA & Automatisation',
   localisation: 'Mobile en Île-de-France',
   disponibilite: 'Alternance & Freelance',
   email: 'Abilan.Balakumaran@gmail.com',
@@ -17,10 +17,9 @@ window.ABILAN_CV = {
   behance: 'https://www.behance.net/AbilanBalakumaran',
   langue: 'Français natif · Anglais B2',
 
-  accroche: `Allier stratégie digitale et créativité visuelle pour donner vie aux marques.
-En tant que Digital Manager & Motion Designer, j'accompagne les entreprises dans
-le développement de leur présence en ligne avec des animations, des identités visuelles
-et des stratégies digitales sur mesure.`,
+  accroche: `Allier créativité, technologie et intelligence artificielle pour imaginer des solutions utiles.
+En tant que Creative Technologist spécialisé en IA et automatisation, j'accompagne les entreprises
+dans la conception de workflows intelligents, l'intégration d'outils IA et la création de produits numériques sur mesure.`,
 
   philosophie: 'Votre visibilité en ligne est votre meilleur commercial.',
 
