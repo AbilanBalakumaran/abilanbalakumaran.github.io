@@ -1,4 +1,4 @@
-const CACHE = 'abilanlab-v6';
+const CACHE = 'abilanlab-v7';
 
 const SHELL = [
   '/',
@@ -12,7 +12,9 @@ const SHELL = [
   '/abilanlab/image-extender/',
   '/abilanlab/image-extender/index.html',
   '/images/fiole.png',
-  '/manifest.json'
+  '/manifest.json',
+  '/chatbot.js',
+  '/cv-data.js'
 ];
 
 self.addEventListener('install', e => {
