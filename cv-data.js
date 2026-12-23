@@ -4,7 +4,7 @@
 ═══════════════════════════════════════════════════ */
 window.ABILAN_CV = {
   nom: 'Abilan Balakumaran',
-  titre: 'CREATIVE TECHNOLOGIST | IA & AUTOMATISATION',
+  titre: 'Creative Technologist | IA & Automatisation',
   accroche: 'Je transforme vos tâches manuelles en web apps & agents IA opérationnels.',
   objectif: 'Recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.',
   presentation: `Creative Technologist, je transforme des tâches manuelles en web apps, workflows et agents IA adaptés aux besoins métier. Je recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.

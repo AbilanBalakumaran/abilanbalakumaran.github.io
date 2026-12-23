@@ -10,7 +10,7 @@
   // Lecture du CV (cv-data.js) — fallback si non chargé
   const CV = (typeof window !== 'undefined' && window.ABILAN_CV) || {};
   const NOM    = CV.nom    || 'Abilan Balakumaran';
-  const TITRE  = CV.titre  || 'CREATIVE TECHNOLOGIST | IA & AUTOMATISATION';
+  const TITRE  = CV.titre  || 'Creative Technologist | IA & Automatisation';
   const EMAIL  = CV.email  || 'abilan.balakumaran@gmail.com';
   const LINKEDIN = CV.linkedin || 'https://www.linkedin.com/in/abilan-balakumaran/';
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
