@@ -29,12 +29,12 @@
     },
     {
       keys: ['qui est','c\'est qui','parle moi','tell me','about','profil','présentation','présente'],
-      answer: () => `<strong>${NOM}</strong> est <strong>${escapeHTML(TITRE)}</strong>, à la croisée du produit, du web, de l'IA et du design. Il transforme des besoins métier en prototypes, web apps et workflows utiles.<br><br>Son parcours combine pilotage de projets web, expérience en communication chez WAAT et développement d'un écosystème média/e-commerce depuis 2016. Il recherche un CDI en Produit, Ops, Growth ou IA.`
+      answer: () => `<strong>${NOM}</strong> est <strong>${escapeHTML(TITRE)}</strong>, à la croisée du produit, du web, de l'IA et du design. Son expérience en entreprise comprend un rôle de Creative Technologist au Cabinet d'Étude pour la Rénovation et deux ans chez WAAT, entre projets web, contenus 2D/3D et outils IA.<br><br>En complément, il développe SukiAMV et SukiShop depuis 2016. Il recherche un CDI en Produit, Ops, Growth ou IA.`
         + chips([['Missions en startup','startup'],['Voir ses projets','/#section-projets'],['Le contacter',`mailto:${EMAIL}`]])
     },
     {
       keys: ['expérience','poste','entreprise','emploi','waat','alternance','travaillé','travaille','carrière','cabinet','rénovation','product builder'],
-      answer: () => `Trois repères dans le parcours d'<strong>${NOM}</strong> :<br>• <strong>Creative Technologist</strong> — Cabinet d'Étude pour la Rénovation : sites, landing pages, web apps, conversion et SEO local.<br>• <strong>WAAT</strong> : contenus vidéo 2D/3D, communication interne et intégration d'outils IA.<br>• <strong>SukiAMV & SukiShop</strong>, depuis 2016 : création de contenus et développement d'un écosystème e-commerce.`
+      answer: () => `Les expériences en entreprise d'<strong>${NOM}</strong> :<br>• <strong>Cabinet d'Étude pour la Rénovation</strong> — rôle de Creative Technologist : sites, landing pages, web apps, conversion et SEO local.<br>• <strong>WAAT</strong> — deux ans en contenus vidéo 2D/3D, communication interne et intégration d'outils IA.<br>• <strong>Clutch Rayn Production</strong> — stage de 8 semaines en montage et motion design.<br><br>En complément : SukiAMV et SukiShop, projets média/e-commerce développés depuis 2016.`
     },
     {
       keys: ['motion design','motion designer','animation','animé','clip','reel','davinci','premiere pro','after effect','2d','mascotte','vidéo animée','video animee'],
@@ -45,7 +45,7 @@
     },
     {
       keys: ['youtube','yt','chaine','chaîne','suki','sukiamv','sukishop','e-commerce','écosystème','amv','tuto','tutoriel','vidéo youtube'],
-      answer: () => `Depuis 2016, <strong>${NOM}</strong> développe SukiAMV et SukiShop : un écosystème média et e-commerce qui associe création, distribution de contenus et SEO/GEO.`
+      answer: () => `En complément de ses expériences en entreprise, <strong>${NOM}</strong> développe depuis 2016 SukiAMV et SukiShop : un écosystème média et e-commerce autour de la création, de la distribution de contenus et du SEO/GEO.`
         + chips([['Voir ses projets','/#section-videos'],['SukiAMV sur YouTube','https://www.youtube.com/@sukiamv']])
     },
     {
@@ -640,4 +640,3 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && _fs) setFs(false); });
 
 })();
-
