@@ -25,12 +25,12 @@
     {
       keys: ['startup','start-up','recruteur','recrut','embaucher','embauche','missions','mission','pourquoi le recruter','profil hybride','poste à pourvoir'],
       answer: () => `Pour une startup, <strong>${NOM}</strong> peut contribuer à des missions transversales :<br>• Cadrer un besoin métier et le transformer en prototype ou web app.<br>• Automatiser des tâches et connecter des outils via API.<br>• Améliorer des parcours e-commerce, le SEO/GEO ou des contenus de marque.<br><br>Son atout : relier produit, exécution web, IA et design. Il recherche un CDI en Produit, Ops, Growth ou IA.`
-        + chips([['Voir ses projets','/#section-projets'],['Son expérience','expérience'],['Le contacter',`mailto:${EMAIL}`]])
+        + chips([['Voir ses projets','/#section-projets'],['Le contacter',`mailto:${EMAIL}`]])
     },
     {
       keys: ['qui est','c\'est qui','parle moi','tell me','about','profil','présentation','présente'],
       answer: () => `<strong>${NOM}</strong> est <strong>${escapeHTML(TITRE)}</strong>, à la croisée du produit, du web, de l'IA et du design. Son expérience en entreprise comprend un rôle de Creative Technologist au Cabinet d'Étude pour la Rénovation et deux ans chez WAAT, entre projets web, contenus 2D/3D et outils IA.<br><br>En complément, il développe SukiAMV et SukiShop depuis 2016. Il recherche un CDI en Produit, Ops, Growth ou IA.`
-        + chips([['Missions en startup','startup'],['Voir ses projets','/#section-projets'],['Le contacter',`mailto:${EMAIL}`]])
+        + chips([['Voir ses projets','/#section-projets'],['Le contacter',`mailto:${EMAIL}`]])
     },
     {
       keys: ['expérience','poste','entreprise','emploi','waat','alternance','travaillé','travaille','carrière','cabinet','rénovation','product builder'],
@@ -55,7 +55,7 @@
     {
       keys: ['service','propose','offre','prestation','commande','tarif','prix','devis','aider','comment abilan','logo','site web','graphisme','identité visuelle','identite visuelle','design graphique','seo','référencement','referencement','pub','publicité','publicite','communication','marque','brand','freelance','creative technologist','intelligence artificielle','ia','agent ia','web app','webapp','automatisation','tunnel','landing','vidéo','video','stratégie','strategie','community'],
       answer: () => `<strong>${NOM}</strong> peut prendre en charge trois types de besoins :<br>• <strong>Produit & web</strong> : cadrage, prototypes, web apps et intégration d'API.<br>• <strong>Automatisation & visibilité</strong> : workflows IA, SEO/GEO et parcours e-commerce.<br>• <strong>Design & contenus</strong> : identité visuelle, motion design et vidéo.<br><br>Il recherche actuellement un CDI en Produit, Ops, Growth ou IA.`
-        + chips([['Missions en startup','startup'],['Voir ses projets','/#section-projets'],['Contacter Abilan',`mailto:${EMAIL}`]])
+        + chips([['Voir ses projets','/#section-projets'],['Contacter Abilan',`mailto:${EMAIL}`]])
     },
     {
       keys: ['contact','email','mail','téléphone','telephone','joindre','écrire','disponible','disponibilité','localisation','adresse','créteil','region','situe','île-de-france','linkedin','linktree'],
@@ -552,6 +552,18 @@
     win.classList.add('cb-out');
     setTimeout(() => { win.style.display = 'none'; }, 270);
   }
+
+  // Sur mobile, fermer le chat après le déplacement vers une section de la page.
+  win.addEventListener('click', e => {
+    const link = e.target.closest('a.cb-chip-link');
+    if (!link || !window.matchMedia('(max-width: 768px)').matches) return;
+    const target = new URL(link.href, window.location.href);
+    if (target.origin !== window.location.origin || target.pathname !== window.location.pathname || !target.hash) return;
+    const sectionId = decodeURIComponent(target.hash.slice(1));
+    if (!document.getElementById(sectionId)) return;
+    // Laisser le navigateur appliquer l’ancre avant de fermer le panneau.
+    setTimeout(closeChat, 0);
+  });
 
   // ── Scroll fix iOS/PWA — scroll JS manuel ──────────
   // preventDefault sur tout le chat + scroll msgs piloté à la main

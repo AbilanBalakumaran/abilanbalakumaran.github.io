@@ -1,4 +1,4 @@
-const CACHE = 'abilanlab-v12';
+const CACHE = 'abilanlab-v13';
 
 const SHELL = [
   '/',
