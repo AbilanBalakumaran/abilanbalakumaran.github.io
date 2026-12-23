@@ -10,7 +10,7 @@
   // Lecture du CV (cv-data.js) — fallback si non chargé
   const CV = (typeof window !== 'undefined' && window.ABILAN_CV) || {};
   const NOM    = CV.nom    || 'Abilan Balakumaran';
-  const TITRE  = CV.titre  || 'Creative Technologist | IA & Automatisation';
+  const TITRE  = CV.titre  || 'CREATIVE TECHNOLOGIST | IA & AUTOMATISATION';
   const EMAIL  = CV.email  || 'abilan.balakumaran@gmail.com';
   const TELEPHONE = CV.telephone || '';
   const LINKTREE = CV.linktree || 'https://linktr.ee/abilan.motion';

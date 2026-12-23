@@ -1,5 +1,5 @@
 {
-  "name": "Abilan Balakumaran | Creative Technologist",
+  "name": "Abilan Balakumaran | CREATIVE TECHNOLOGIST | IA & AUTOMATISATION",
   "short_name": "Abilan Portfolio",
   "description": "Web apps, workflows et agents IA au service des besoins métier. Recherche un CDI en Produit, Ops, Growth ou Automatisation.",
   "start_url": "/",
@@ -25,11 +25,11 @@
   ],
   "screenshots": [
     {
-      "src": "/og-preview.png",
+      "src": "/og-preview-creative-technologist.png",
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Abilan Balakumaran | Creative Technologist"
+      "label": "Abilan Balakumaran | CREATIVE TECHNOLOGIST | IA & AUTOMATISATION"
     }
   ],
   "categories": ["portfolio", "utilities", "productivity"],
