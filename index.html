@@ -167,16 +167,16 @@
 }
 </script>
 
-<!-- ─── JSON-LD : SoftwareApplication ─── -->
+<!-- ─── JSON-LD : Outil de suivi de chantier ─── -->
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "Prototype d’interface de suivi de chantier — Abilan Balakumaran",
-  "description": "Prototype d’interface présentant des vues de suivi de projet et de tableau de bord pour organiser les tâches et le reporting terrain. Ce projet est présenté comme une maquette, pas comme un SaaS commercialisé.",
+  "name": "Outil de suivi de chantier — Abilan Balakumaran",
+  "description": "Outil de suivi de chantier conçu et développé de bout en bout par Abilan Balakumaran, utilisé au quotidien pour organiser les tâches, le reporting terrain et le suivi de l’avancement des chantiers.",
   "author": { "@id": "https://abilanbalakumaran.github.io/#abilan" },
-  "genre": "Prototype d’interface produit",
+  "genre": "Outil métier de gestion de chantier",
   "inLanguage": "fr-FR"
 }
 </script>
@@ -2201,8 +2201,8 @@ function setDeviceImg(containerId, src) {
 /* ══ APPLICATION — sélecteur vue × device ══ */
 (function(){
   const APP_DATA={
-    projet:{ ph:'images/website/app/application-suivi-de-chantier-projet_telephone.webp', lp:'images/website/app/application-suivi-de-chantier-projet.webp', phAlt:'Prototype de suivi de chantier, vue projet sur mobile — Abilan Balakumaran', lpAlt:'Prototype de suivi de chantier, vue projet sur desktop — Abilan Balakumaran' },
-    dash:  { ph:'images/website/app/application-suivi-de-chantier-projet-telephone.webp',  lp:'images/website/app/application-suivi-de-chantier-dashboardtestnew.webp', phAlt:'Prototype de suivi de chantier, tableau de bord mobile — Abilan Balakumaran', lpAlt:'Prototype de suivi de chantier, tableau de bord desktop — Abilan Balakumaran' }
+    projet:{ ph:'images/website/app/application-suivi-de-chantier-projet_telephone.webp', lp:'images/website/app/application-suivi-de-chantier-projet.webp', phAlt:'Outil de suivi de chantier créé par Abilan Balakumaran, vue projet sur mobile', lpAlt:'Outil de suivi de chantier créé par Abilan Balakumaran, vue projet sur desktop' },
+    dash:  { ph:'images/website/app/application-suivi-de-chantier-projet-telephone.webp',  lp:'images/website/app/application-suivi-de-chantier-dashboardtestnew.webp', phAlt:'Outil de suivi de chantier, tableau de bord mobile — Abilan Balakumaran', lpAlt:'Outil de suivi de chantier, tableau de bord desktop — Abilan Balakumaran' }
   };
 
   let curView='projet', curDev='ph';
@@ -2616,7 +2616,6 @@ if ('serviceWorker' in navigator) {
 <script src="/chatbot.js"></script>
 </body>
 </html>
-
 
 
 
