@@ -110,7 +110,7 @@
     },
     {
       keys: ['projet','réalisation','portfolio','travaux','exemple','dernier','récent','behance','warren','vélo','tx coin','voir','montre','affiche','création','galerie','réalise','cree','construit'],
-      answer: () => `Le portfolio montre des projets concrets d'<strong>${NOM}</strong> : site WordPress et parcours de conversion pour le Cabinet d'Étude pour la Rénovation, prototype de suivi de chantier et projets média/e-commerce SukiAMV & SukiShop.<br><small>Le suivi de chantier est présenté comme un prototype, pas comme un SaaS commercialisé.</small>`
+      answer: () => `Le portfolio montre des projets concrets d'<strong>${NOM}</strong> : site WordPress et parcours de conversion pour le Cabinet d'Étude pour la Rénovation ; outil de suivi de chantier conçu et développé de bout en bout, utilisé au quotidien ; et projets média/e-commerce SukiAMV & SukiShop.`
         + chips([['Projets web & produit','/#section-projets'],['Contenus & vidéos','/#section-videos'],['Behance','https://www.behance.net/AbilanBalakumaran']])
     },
     {
