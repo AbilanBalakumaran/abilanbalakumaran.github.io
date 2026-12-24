@@ -110,7 +110,7 @@
     },
     {
       keys: ['chantier','suivi chantier','suivi de chantier','projet','réalisation','portfolio','travaux','exemple','dernier','récent','behance','warren','vélo','tx coin','voir','montre','affiche','création','galerie','réalise','cree','construit'],
-      answer: () => `<strong>${NOM}</strong> a conçu le site et le parcours de conversion du Cabinet d'Étude pour la Rénovation, ainsi qu'une PWA de chantier créée de bout en bout et utilisée au quotidien. Sa différence : des accès par rôle limités aux chantiers concernés et des remontées terrain validées par le responsable avant partage au client. En complément, il développe SukiAMV et SukiShop depuis 2016.`
+      answer: () => `EtudeReno va au-delà du site vitrine : <strong>${NOM}</strong> a conçu le parcours d'estimation et créé de bout en bout une application métier de chantier, utilisée au quotidien. Elle relie le client au terrain avec des accès par rôle et des remontées validées avant partage.`
         + chips([['Projets web & produit','/#section-projets'],['Contenus & vidéos','/#section-videos'],['Behance','https://www.behance.net/AbilanBalakumaran']])
     },
     {
