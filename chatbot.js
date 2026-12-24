@@ -438,7 +438,7 @@
   }
 
   /* ── Historique persistant (localStorage) ─── */
-  const HIST_KEY = 'akino_history_v2';
+  const HIST_KEY = 'akino_history_v3';
   const HIST_MAX = 60;
 
   const HIST_TTL = 5 * 60 * 1000; // 5 minutes

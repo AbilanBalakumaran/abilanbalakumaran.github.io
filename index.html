@@ -2603,7 +2603,16 @@ document.querySelectorAll('#portfolio-abilan .ab-anim').forEach(el=>io.observe(e
 
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js')
+  if (navigator.serviceWorker.controller) {
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      window.location.reload();
+    }, { once: true });
+  }
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+    .then(registration => registration.update())
     .catch(err => console.warn('[SW]', err));
   document.addEventListener('click', function askOnce() {
     if (Notification.permission === 'default') Notification.requestPermission();
@@ -2616,5 +2625,4 @@ if ('serviceWorker' in navigator) {
 <script src="/chatbot.js"></script>
 </body>
 </html>
-
 
