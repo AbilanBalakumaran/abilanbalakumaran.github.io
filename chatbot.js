@@ -109,8 +109,8 @@
       answer: () => `Le portfolio peut être installé comme une application depuis le menu de partage du navigateur (iPhone) ou le menu Chrome (Android).`
     },
     {
-      keys: ['projet','réalisation','portfolio','travaux','exemple','dernier','récent','behance','warren','vélo','tx coin','voir','montre','affiche','création','galerie','réalise','cree','construit'],
-      answer: () => `Le portfolio montre des projets concrets d'<strong>${NOM}</strong> : site WordPress et parcours de conversion pour le Cabinet d'Étude pour la Rénovation ; outil de suivi de chantier conçu et développé de bout en bout, utilisé au quotidien ; et projets média/e-commerce SukiAMV & SukiShop.`
+      keys: ['chantier','suivi chantier','suivi de chantier','projet','réalisation','portfolio','travaux','exemple','dernier','récent','behance','warren','vélo','tx coin','voir','montre','affiche','création','galerie','réalise','cree','construit'],
+      answer: () => `<strong>${NOM}</strong> a conçu le site et le parcours de conversion du Cabinet d'Étude pour la Rénovation, ainsi qu'une PWA de chantier créée de bout en bout et utilisée au quotidien. Sa différence : des accès par rôle limités aux chantiers concernés et des remontées terrain validées par le responsable avant partage au client. En complément, il développe SukiAMV et SukiShop depuis 2016.`
         + chips([['Projets web & produit','/#section-projets'],['Contenus & vidéos','/#section-videos'],['Behance','https://www.behance.net/AbilanBalakumaran']])
     },
     {
