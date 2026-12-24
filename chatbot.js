@@ -20,16 +20,16 @@
   const KB = [
     {
       keys: ['bonjour','salut','hello','coucou','bonsoir','hey','hi'],
-      answer: () => `Bonjour ! Je suis <strong>Akino</strong>, l'assistant d'<strong>${NOM}</strong>.<br>Je peux vous aider à voir comment son profil peut répondre à un besoin de startup : produit/web, automatisation IA, SEO/GEO, e-commerce ou création de contenus.`
+      answer: () => `Bonjour ! Je suis <strong>Akino</strong>, l'assistant d'<strong>${NOM}</strong>.<br>Je peux vous présenter son profil, ses projets et ses compétences en produit/web, automatisation IA, SEO/GEO, e-commerce et création de contenus.`
     },
     {
-      keys: ['startup','start-up','recruteur','recrut','embaucher','embauche','missions','mission','pourquoi le recruter','profil hybride','poste à pourvoir'],
-      answer: () => `Pour une startup, <strong>${NOM}</strong> peut contribuer à des missions transversales :<br>• Cadrer un besoin métier et le transformer en prototype ou web app.<br>• Automatiser des tâches et connecter des outils via API.<br>• Améliorer des parcours e-commerce, le SEO/GEO ou des contenus de marque.<br><br>Son atout : relier produit, exécution web, IA et design. Il recherche un CDI en Produit, Ops, Growth ou IA.`
+      keys: ['recruteur','recrut','embaucher','embauche','missions','mission','pourquoi le recruter','profil hybride','poste à pourvoir','opportunité','opportunite','collaboration'],
+      answer: () => `<strong>${NOM}</strong> peut contribuer à des missions transversales :<br>• Cadrer un besoin métier et le transformer en prototype ou web app.<br>• Automatiser des tâches et connecter des outils via API.<br>• Améliorer des parcours e-commerce, le SEO/GEO ou des contenus de marque.<br><br>Son atout : relier produit, exécution web, IA et design.`
         + chips([['Voir ses projets','/#section-projets'],['Le contacter',`mailto:${EMAIL}`]])
     },
     {
       keys: ['qui est','c\'est qui','parle moi','tell me','about','profil','présentation','présente'],
-      answer: () => `<strong>${NOM}</strong> est <strong>${escapeHTML(TITRE)}</strong>, à la croisée du produit, du web, de l'IA et du design. Son expérience en entreprise comprend un rôle de Creative Technologist au Cabinet d'Étude pour la Rénovation et deux ans chez WAAT, entre projets web, contenus 2D/3D et outils IA.<br><br>En complément, il développe SukiAMV et SukiShop depuis 2016. Il recherche un CDI en Produit, Ops, Growth ou IA.`
+      answer: () => `<strong>${NOM}</strong> est <strong>${escapeHTML(TITRE)}</strong>, à la croisée du produit, du web, de l'IA et du design. Son expérience en entreprise comprend un rôle de Creative Technologist au Cabinet d'Étude pour la Rénovation et deux ans chez WAAT, entre projets web, contenus 2D/3D et outils IA.<br><br>En complément, il développe SukiAMV et SukiShop depuis 2016.`
         + chips([['Voir ses projets','/#section-projets'],['Le contacter',`mailto:${EMAIL}`]])
     },
     {
@@ -50,16 +50,16 @@
     },
     {
       keys: ['compétence','logiciel','skill','maîtrise','technologie','capable','stack','illustrator','photoshop','sait faire','blender','sound design','figma','canva','anglais','wordpress','html','css','javascript','connaissance','cloudflare','github','api rest','seo / geo'],
-      answer: () => `<strong>${NOM}</strong> combine trois blocs utiles en startup :<br>• <strong>Construire</strong> : HTML/CSS/JavaScript, WordPress, API REST et prototypes web.<br>• <strong>Automatiser</strong> : workflows IA et intégration d'outils.<br>• <strong>Activer</strong> : SEO/GEO, e-commerce, design et contenus vidéo.<br><br>Certifications : ${(CV.certifications || []).map(escapeHTML).join(', ')}.`
+      answer: () => `<strong>${NOM}</strong> combine trois axes pour répondre à des besoins métier :<br>• <strong>Construire</strong> : HTML/CSS/JavaScript, WordPress, API REST et prototypes web.<br>• <strong>Automatiser</strong> : workflows IA et intégration d'outils.<br>• <strong>Activer</strong> : SEO/GEO, e-commerce, design et contenus vidéo.<br><br>Certifications : ${(CV.certifications || []).map(escapeHTML).join(', ')}.`
     },
     {
       keys: ['service','propose','offre','prestation','commande','tarif','prix','devis','aider','comment abilan','logo','site web','graphisme','identité visuelle','identite visuelle','design graphique','seo','référencement','referencement','pub','publicité','publicite','communication','marque','brand','freelance','creative technologist','intelligence artificielle','ia','agent ia','web app','webapp','automatisation','tunnel','landing','vidéo','video','stratégie','strategie','community'],
-      answer: () => `<strong>${NOM}</strong> peut prendre en charge trois types de besoins :<br>• <strong>Produit & web</strong> : cadrage, prototypes, web apps et intégration d'API.<br>• <strong>Automatisation & visibilité</strong> : workflows IA, SEO/GEO et parcours e-commerce.<br>• <strong>Design & contenus</strong> : identité visuelle, motion design et vidéo.<br><br>Il recherche actuellement un CDI en Produit, Ops, Growth ou IA.`
+      answer: () => `<strong>${NOM}</strong> peut prendre en charge trois types de besoins :<br>• <strong>Produit & web</strong> : cadrage, prototypes, web apps et intégration d'API.<br>• <strong>Automatisation & visibilité</strong> : workflows IA, SEO/GEO et parcours e-commerce.<br>• <strong>Design & contenus</strong> : identité visuelle, motion design et vidéo.<br><br>Son approche relie cadrage, création et mise en œuvre.`
         + chips([['Voir ses projets','/#section-projets'],['Contacter Abilan',`mailto:${EMAIL}`]])
     },
     {
       keys: ['contact','email','mail','téléphone','telephone','joindre','écrire','disponible','disponibilité','localisation','adresse','créteil','region','situe','île-de-france','linkedin','linktree'],
-      answer: () => `<strong>${NOM}</strong> est basé à ${escapeHTML(CV.localisation || 'Créteil, Île-de-France')} et recherche un CDI en Produit, Ops, Growth ou IA.<br>Pour parler d'un poste ou d'une mission :<br>📧 <a href="mailto:${EMAIL}"><strong>${EMAIL}</strong></a><br>💼 <a href="${LINKEDIN}"><strong>LinkedIn</strong></a>`
+      answer: () => `<strong>${NOM}</strong> est basé à ${escapeHTML(CV.localisation || 'Créteil, Île-de-France')}. Pour échanger sur un projet, une collaboration ou une opportunité :<br>📧 <a href="mailto:${EMAIL}"><strong>${EMAIL}</strong></a><br>💼 <a href="${LINKEDIN}"><strong>LinkedIn</strong></a>`
     },
     {
       keys: ['réseau','instagram','behance','social','suivre','communauté','actif','créateur','publie','poste'],
@@ -125,7 +125,7 @@
 
   // Pool de suggestions — 4 affichées à la fois, rotatives via bouton 🔄
   const SUGG_POOL = [
-    { label: '🚀 Missions en startup', trigger: 'missions startup' },
+    { label: '🚀 Missions transversales', trigger: 'missions' },
     { label: '👤 Qui est Abilan ?', trigger: 'qui est Abilan' },
     { label: '💼 Son expérience', trigger: 'expérience' },
     { label: '🧩 Pourquoi le recruter ?', trigger: 'pourquoi recruter Abilan' },
@@ -537,7 +537,7 @@
       greeted = true;
       const hasHistory = loadHistory();
       if (!hasHistory) {
-        setTimeout(() => addMsg(`Bonjour ! Bienvenue sur le portfolio d'<strong>${NOM}</strong>.<br>Akino peut vous aider à évaluer son profil pour une startup : missions web & produit, automatisation IA, SEO/GEO, e-commerce et contenus.`, 'b'), 350);
+        setTimeout(() => addMsg(`Bonjour ! Bienvenue sur le portfolio d'<strong>${NOM}</strong>.<br>Akino peut vous présenter ses projets et ses compétences : web & produit, automatisation IA, SEO/GEO, e-commerce et contenus.`, 'b'), 350);
       }
     }
     initScroll();

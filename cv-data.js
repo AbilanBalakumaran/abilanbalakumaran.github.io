@@ -6,9 +6,9 @@ window.ABILAN_CV = {
   nom: 'Abilan Balakumaran',
   titre: 'Creative Technologist | IA & Automatisation',
   accroche: 'Je transforme vos tâches manuelles en web apps & agents IA opérationnels.',
-  objectif: 'Recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.',
+  objectif: 'Creative Technologist à la croisée du produit, du web, de l’IA, de l’automatisation et du design.',
   presentation: `Creative Technologist, j’ai piloté l’écosystème web du Cabinet d’Étude pour la Rénovation : sites, landing pages, web apps, parcours de conversion et SEO local. Auparavant, j’ai passé deux ans chez WAAT en création de contenus 2D/3D, communication interne et intégration d’outils IA.
-En complément, je développe depuis 2016 SukiAMV et SukiShop, un écosystème média et e-commerce. Je recherche un CDI en Produit, Ops, Growth ou Automatisation, dans une startup ou une entreprise e-commerce.`,
+En complément, je développe depuis 2016 SukiAMV et SukiShop, un écosystème média et e-commerce.`,
   localisation: 'Créteil, Île-de-France',
   telephone: '06 52 48 29 45',
   email: 'abilan.balakumaran@gmail.com',
