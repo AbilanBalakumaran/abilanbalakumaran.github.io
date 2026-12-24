@@ -110,7 +110,7 @@
     },
     {
       keys: ['chantier','suivi chantier','suivi de chantier','projet','réalisation','portfolio','travaux','exemple','dernier','récent','behance','warren','vélo','tx coin','voir','montre','affiche','création','galerie','réalise','cree','construit'],
-      answer: () => `EtudeReno va au-delà du site vitrine : <strong>${NOM}</strong> a conçu le parcours d'estimation et créé de bout en bout une application métier de chantier, utilisée au quotidien. Elle relie le client au terrain avec des accès par rôle et des remontées validées avant partage.`
+      answer: () => `EtudeReno dépasse le site vitrine : <strong>${NOM}</strong> a conçu un simulateur d'estimation en 7 parcours métiers, suivi dans GA4 à chaque étape, puis créé de bout en bout CER Chantier, une PWA multi-rôles utilisée au quotidien. La promesse de transparence se prolonge jusque sur le terrain.`
         + chips([['Projets web & produit','/#section-projets'],['Contenus & vidéos','/#section-videos'],['Behance','https://www.behance.net/AbilanBalakumaran']])
     },
     {
